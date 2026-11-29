@@ -42,4 +42,4 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
 
 ## Çalışan Simülasyon Videosu
 
-<video src="./astron_ros2_github.mp4" controls width="100%"></video>
+[<video src="./astron_ros2_github.mp4" controls width="100%"></video>](https://github.com/ebr8r/ASTRON-IHA-Masterclass/blob/main/02_ros2_fixed_wing_autonomous_control/astron_ros2_github.mp4?raw=true)
