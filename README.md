@@ -10,3 +10,7 @@ Bu depo, **ASTRON** takımı kapsamında sabit kanatlı (Fixed-Wing) insansız h
 | **[02_ros2_fixed_wing_autonomous_control](./02_ros2_fixed_wing_autonomous_control)** | ROS 2 Humble ve Micro XRCE-DDS Agent altyapısı ile PX4 üzerinde çalışan modüler Publisher/Subscriber node mimarisi, sistem diyagramı, simülasyon kaydı ve MAVSDK–ROS 2 teknik karşılaştırma raporu. |
 | **[03_kamikaze_gorev_analizi](./03_kamikaze_gorev_analizi)** | TEKNOFEST Savaşan İHA Kamikaze görevi için sıfırdan otonom yaklaşma, dalış, QR tespit ve güvenli tırmanış (pull-up) mimarisi araştırması ve teknik öneri raporu. |
 | **[04_ek_calisma](./04_ek_calisma)** | — |
+### 🛩️ Güncel Odak & Ar-Ge Çalışmalarım
+- **Otonom İHA & Uçuş Kontrol Sistemleri (ASTRON):** TEKNOFEST Savaşan İHA yarışması kapsamında **Ubuntu 22.04, ROS 2 Humble, PX4 Autopilot ve Gazebo** altyapısı üzerinde sabit kanatlı İHA otonom kalkış, **Offboard** rota kontrolü ve **Kamikaze** görev mimarileri geliştiriyorum.
+- **Sistem Haberleşmesi & Simülasyon (SITL):** **Micro-XRCE-DDS** köprüsü ve özel ROS 2 düğümleri (`Node` / `Topic` mimarisi) ile gerçek zamanlı telemetri dinleme ve otonom görev kontrol algoritmaları tasarlıyorum.
+- **Bilgisayarlı Görü (Computer Vision):** İHA kameralarından alınan canlı görüntülerle hedef/QR tespiti ve görsel güdüm (visual servoing) entegrasyonu üzerine çalışıyorum.
