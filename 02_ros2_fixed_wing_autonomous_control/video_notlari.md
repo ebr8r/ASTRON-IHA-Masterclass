@@ -49,3 +49,25 @@ Bu bölümde PX4 ile ROS 2 arasındaki topic haberleşmesi, simülasyondan gerç
 1. **Kamikaze Görsel Hattının Kurulması:** Sabit kanatlı modelimize (`gz_rc_cessna` veya `advanced_plane`) eklenen burun/alt FPV kamerasının görüntüsü `ros_gz_bridge` üzerinden ROS 2 topic'ine aktarılacak; ardından OpenCV (`cv_bridge`) ve QR tespit düğümü bu topic'e abone olarak hedef merkezleme (`error_x`, `error_y`) hesaplayacaktır.
 2. **Gerçek Uçak Mimarisine Hazırlık:** Simülasyonda yazdığımız ROS 2 düğümleri (`offboard_ctrl` ve görüntü işleme düğümleri) kod değişikliği gerektirmeden, gerçek uçakta yalnızca `MicroXRCEAgent` bağlantısı `UDP`'den `Serial` porta çevrilerek Raspberry Pi / Jetson üzerinde çalıştırılabilir.
 3. **Otomasyon (`startup_simulation.sh`):** Çok sayıda terminalde ayrı ayrı `source`, `MicroXRCEAgent`, `ros_gz_bridge` ve simülasyon başlatma zahmetini ortadan kaldırmak için tek komutluk Bash başlatma betiği oluşturulmalıdır.
+---
+
+## Bölüm 17: Çoklu İHA Simülasyonu (Multi-Vehicle) ve Otomatik Başlatma Betiği (`startup_simulation.sh`)
+
+Bu bölümde Gazebo ve PX4 ortamına birden fazla sabit kanatlı İHA'nın (`ID` atayarak) nasıl yerleştirileceği, çoklu araç ortamında ROS 2 topic isimlerinin nasıl ayrıştığı ve tüm sistemi tek komutla ayağa kaldıran Bash betiği (`startup_simulation.sh`) incelenmiştir.
+
+### Temel Teknik Kavramlar
+* **Çoklu İHA Başlatma Parametreleri (`PX4_SYS_AUTOSTART` & `GZ_SIM_RESOURCE_PATH` / `PX4_GZ_MODEL_POSE`):**
+  * **1. İHA (Ana Simülasyon):** Gazebo dünyasını başlatır (`PX4_SYS_AUTOSTART=4008` sabit kanat / `advanced_plane`, döner kanat için `4001`).
+  * **2. ve Sonraki İHA'lar (`PX4_GZ_STANDALONE=1` ve `-i 2`):** Mevcut açık olan Gazebo dünyasına bağlanarak ikinci uçağı belirtilen koordinat ve bakış açısına (`x, y, z, roll, pitch, yaw`) yerleştirir.
+* **Çoklu Araçta Topic İsimlendirme (`Namespace` Ayrımı):**
+  * Tek İHA varken topic'ler `/fmu/out/...` ve `/fmu/in/...` olarak yayınlanır.
+  * Birden fazla İHA eklendiğinde verilerin karışmaması için PX4 otomatik olarak araç ID'sine göre önek ekler: **`/px4_1/fmu/out/...`** (1. İHA) ve **`/px4_2/fmu/out/...`** (2. İHA).
+  * Aynı şekilde kamera verisi de bant genişliğini (bandwidth) tüketmemek adına yalnızca ilgili aracın model ID'si (`0`, `1` vb.) seçilerek `ros_gz_bridge` üzerinden ROS 2'ye aktarılır.
+* **Tek Tıkla Başlatma Betiği (`startup_simulation.sh` ve `chmod +x`):**
+  * Simülasyon, 2. İHA, `ros_gz_bridge` (kamera), `MicroXRCEAgent` ve `QGroundControl` bileşenlerini ayrı ayrı terminallerde elle başlatmak yerine hepsini sırayla açan bir Bash script (`.sh`) kullanılır.
+  * Linux'ta betiğin çalıştırılabilir olması için **`chmod +x startup_simulation.sh`** komutu ile çalıştırma izni verilmesi zorunludur.
+
+### ASTRON Kamikaze ve Savaşan İHA Görevi İçin Çıkarımlar
+1. **Gerçekçi Yarışma Ortamı Testi:** TEKNOFEST Savaşan İHA sahasında gökyüzünde aynı anda rakip İHA'lar bulunur. `-i 1`, `-i 2` mimarisiyle Gazebo'ya hem kendi Kamikaze uçağımızı hem de havadaki hedef/rakip uçakları koyarak çakışma ve hedef ayrımı testleri yapabiliriz.
+2. **ROS 2 Düğümlerinde Namespace Uyumu:** Tek İHA'dan çoklu İHA testine geçildiğinde `offboard_control_node` ve `telemetry_subscriber_node` içindeki topic isimlerinin `/px4_1/fmu/...` yapısına uyarlanması gerekir.
+3. **Kaptan Sunumu İçin Tek Komutluk Demo:** Kaptanımıza Kamikaze simülasyonunu sunarken 5 farklı terminal açıp komut yazmak yerine hazırlayacağımız `astron_kamikaze_start.sh` betiği ile tüm sistemi tek komutla ayağa kaldırabiliriz.
