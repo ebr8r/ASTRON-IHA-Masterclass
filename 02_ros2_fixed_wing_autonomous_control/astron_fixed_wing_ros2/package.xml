@@ -1,1 +1,16 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>astron_fixed_wing_ros2</name>
+  <version>0.1.0</version>
+  <description>ASTRON IHA Takimi Sabit Kanatli IHA ROS 2 Humble ve PX4 Offboard Otonom Kontrol Paketi</description>
+  <maintainer email="altuntasebrar38@gmail.com">Ebrar Altuntas</maintainer>
+  <license>MIT</license>
 
+  <depend>rclpy</depend>
+  <depend>px4_msgs</depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
