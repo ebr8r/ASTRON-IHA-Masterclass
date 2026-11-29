@@ -41,5 +41,4 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
        ros2 run astron_fixed_wing_ros2 offboard_ctrl
 
 ## Çalışan Simülasyon Videosu
-[[([https://github.com/user-attachments/assets/e4937f9c-561c-40c1-8459-9fa94136b7dc](https://github.com/user-attachments/assets/e4937f9c-561c-40c1-8459-9fa94136b7dc))
-](https://github.com/user-attachments/assets/5ffacc35-3acd-4678-8217-5c5b753448ab)](https://github.com/user-attachments/assets/5ffacc35-3acd-4678-8217-5c5b753448ab)
+https://github.com/user-attachments/assets/5ffacc35-3acd-4678-8217-5c5b753448ab
