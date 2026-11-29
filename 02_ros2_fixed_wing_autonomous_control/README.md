@@ -29,3 +29,5 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
 cd ~/ws_px4
 colcon build --packages-select astron_fixed_wing_ros2
 source install/setup.bash
+## Çalışan Simülasyon Videosu:
+
