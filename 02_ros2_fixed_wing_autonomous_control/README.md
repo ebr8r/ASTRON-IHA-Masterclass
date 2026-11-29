@@ -38,11 +38,6 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
 3. **Telemetri Dinleyici Düğüm:**
        ros2 run astron_fixed_wing_ros2 telemetry_sub
 4. **Otonom Uçuş Kontrol Düğümü:**
-
-5. ### 🛩️ Güncel Odak & Ar-Ge Çalışmalarım
-- **Otonom İHA & Uçuş Kontrol Sistemleri (ASTRON):** TEKNOFEST Savaşan İHA yarışması kapsamında **Ubuntu 22.04, ROS 2 Humble, PX4 Autopilot ve Gazebo** altyapısı üzerinde sabit kanatlı İHA otonom kalkış, **Offboard** rota kontrolü ve **Kamikaze** görev mimarileri geliştiriyorum.
-- **Sistem Haberleşmesi & Simülasyon (SITL):** **Micro-XRCE-DDS** köprüsü ve özel ROS 2 düğümleri (`Node` / `Topic` mimarisi) ile gerçek zamanlı telemetri dinleme ve otonom görev kontrol algoritmaları tasarlıyorum.
-- **Bilgisayarlı Görü (Computer Vision):** İHA kameralarından alınan canlı görüntülerle hedef/QR tespiti ve görsel güdüm (visual servoing) entegrasyonu üzerine çalışıyorum.
        ros2 run astron_fixed_wing_ros2 offboard_ctrl
 
 ## Çalışan Simülasyon Videosu
