@@ -66,3 +66,65 @@ Geliştirilen **ROS 2 Humble** altyapısı (`astron_fixed_wing_ros2`) üzerinde 
    ▼
 [FAZ 4: GÜVENLİ TIRMANIŞ (PULL-UP)] 
       (QR okunduğu an VEYA irtifa <= 20m ise tam gaz + Pitch: +20° tırmanış)
+▼
+[FAZ 4: GÜVENLİ TIRMANIŞ (PULL-UP)] 
+      (QR okunduğu an VEYA irtifa <= 20m AGL ise tam gaz + Pitch: +20° tırmanış)
+```
+
+### Neden MAVSDK Yerine ROS 2 Offboard Mimarisini Seçtik?
+* Klasik waypoint görevleri (`MissionItem`) yalnızca önceden yüklenmiş statik GPS koordinatlarını takip eder.
+* GPS sapmaları (`±2–3 m`) veya rüzgâr sürüklenmesi nedeniyle QR kod tam GPS noktasında olmayabilir. **ROS 2 Offboard** mimarisi sayesinde kameradan gelen piksel sapması (`error_x`, `error_y`) anlık olarak oransal kontrolcüye (`P-Controller`) beslenir ve uçak burnu doğrudan görsel hedefin merkezine kilitlenir.
+* Yerdeki QR tespiti için ağır derin öğrenme modelleri yerine yüksek FPS (`60 FPS`) veren **OpenCV + `PyZBar` / ArUco** hattı kullanılarak işlemci yükü minimumda tutulur; böylece görev bilgisayarı havadaki rakip İHA takibi (YOLO) için kaynak ayırabilir.
+
+---
+
+## 5. Güvenlik Katmanları ve Hata Toleransı (Fail-Safe)
+
+1. **Çift Tetiklemeli Toparlanma (Dual-Trigger Pull-Up):** Uçak toparlanma manevrasına iki koşuldan **hangisi önce gerçekleşirse** anında geçer:
+   * QR kod başarıyla okunup doğrulandığında, **VEYA**
+   * Barometrik/Lidar irtifa güvenlik sınırına (`20 m` AGL) ulaştığında (QR okunamamış olsa dahi çarpışma riskini sıfırlamak için otomatik pas geçilir ve yeniden tırmanışa geçilir).
+2. **Eğim Sınırlayıcı (Envelope Protection):** Dalış ve düzeltme manevralarında `Roll` açısı `±35°`, `Pitch` açısı `-35° / +25°` sınırları içinde kilitlenerek stall veya yapısal aşırı yüklenme önlenir.
+3. **Telemetri ve Otonom Geçiş Güvenliği:** Haberleşme kopması veya görev bilgisayarı gecikmesi durumunda PX4 dahili failsafe mekanizması otomatik olarak `AUTO.LOITER` veya `RTL` moduna devralır.
+
+---
+
+## 6. Çok Katmanlı QR Okuma Pipeline'ı ve Saha İyileştirmeleri
+
+Yüksek hızda (`20–30 m/s`) dalış sırasında tüm `1280x720` kareyi doğrudan taramak hem yavaştır hem de uzak/eğik QR kodların okunamamasına yol açar. Önerilen **4 adımlı hibrit görüntü işleme hattı**:
+
+1. **Gri Tonlama (`Grayscale`):** Gelen kamera karesi tek kanala dönüştürülerek işlem yükü azaltılır.
+2. **Finder Pattern ile ROI (Region of Interest) Tespiti:** QR kodların üç köşesinde yer alan iç içe kare şeklindeki **"Finder Pattern"** (bulucu desen) kontur hiyerarşisi aranır. Tüm kare yerine yalnızca QR kodun bulunduğu bölge kırpılır (işlem süresi `~35 ms`'den `~5 ms`'ye iner).
+3. **Lokal Keskinleştirme ve Otsu Eşikleme:** Kırpılan ROI bölgesi büyütülerek üzerine **keskinleştirme filtresi (Sharpening)** ve **Otsu adaptif eşikleme (Otsu Binarization)** uygulanır; ardından **`PyZBar`** ve yedek olarak **`OpenCV QRCodeDetector`** ile deşifre edilir.
+4. **Genel Tarama (Fallback) & Kanıt Kaydı:**
+   * Finder Pattern yakalanamazsa görüntü `640px` genişliğe ölçeklenerek tam kare PyZBar taraması yapılır.
+   * QR tespit edilip henüz okunamadığı anlar `qr_seen_*.jpg`, başarıyla çözüldüğü an ise yeşil poligon çizilerek `qr_success_*.jpg` olarak kaydedilir ve sunucu zamanıyla yarışma sunucusuna iletilir.
+
+### Rüzgâr Telafisi (Wind Drift Compensation)
+PX4'ten alınan `airspeed` (hava hızı) ile `vehicle_local_position` üzerinden hesaplanan `groundspeed` (yer hızı) vektörleri arasındaki farktan anlık rüzgâr vektörü ($\vec{V}_{\text{rüzgâr}} = \vec{V}_{\text{yer}} - \vec{V}_{\text{hava}}$) hesaplanarak dalış başlangıç noktası rüzgâr yönüne göre dinamik olarak kaydırılır.
+
+---
+
+## 7. Açık Kaynak Referans Analizi ve ASTRON Sabit Kanat Uyarlaması
+
+TEKNOFEST Savaşan İHA literatüründeki açık kaynak çalışmalar incelendiğinde, bazı sistemlerin dikey iniş-kalkış yapabilen **VTOL (QuadPlane)**, **ArduPilot** ve **ROS 1** altyapısı kullandığı görülmüştür. **ASTRON İHA** ise dikey motor desteği bulunmayan **saf sabit kanatlı (Fixed-Wing)** bir platform olup **PX4 + ROS 2 Humble** mimarisi üzerinde çalışmaktadır. Bu nedenle literatürdeki parametreler doğrudan kopyalanmamış, sabit kanat aerodinamiğine göre uyarlanmıştır:
+
+### Platform Farklılıkları ve Mühendislik Uyarlamaları
+
+| Kriter | Referans Mimari (VTOL / ArduPilot) | ASTRON Mimari (Sabit Kanat / PX4 + ROS 2) |
+| :--- | :--- | :--- |
+| **Kaldırma & Toparlanma** | Dikey motorlarla havada tutunma ve ani dikey yükseliş | Tamamen aerodinamik kaldırma (`Airspeed > Stall`); elevatör ve tam gaz ile **Pull-Up** |
+| **Dalış Açısı (`Pitch`)** | `18°` (sığ süzülüş açısı) | **`25° – 35°`** (`45°` koruma panellerini aşmak için dik süzülüş) |
+| **Hizalanma Mesafesi** | Kısa mesafede U dönüşü ile hizalanma | Minimum dönüş yarıçapı (`150–200 m`) nedeniyle **`~250 m`** geriden düz koridor |
+| **Çökme Payı (Pull-Out Loss)** | Dikey motor devreye girdiği için minimum çökme | Aerodinamik atalet nedeniyle **`25 m` AGL** sınırında erken toparlanma tetiklemesi |
+| **Kontrol & Haberleşme** | ROS 1 + MAVLink / PWM komutları | **ROS 2 Humble + Micro-XRCE-DDS** (`Offboard` yönelim ve hız kontrolü) |
+
+### Doğrudan Uyarlanan 6 Temel Mühendislik Prensibi
+
+1. **Şartname Saha Kısıtları:** En az `100 m` dalış başlangıç irtifası, QR etrafındaki `3 m` yüksekliğinde `45°` eğimli koruma panellerinin üstünden süzülüş ve dalış sonundaki **2 saniyelik (`±1 sn`) hedef vuruş penceresi** kuralı algoritma kısıtı olarak tanımlanmıştır.
+2. **Dinamik Dalış Başlangıç Mesafesi:** Sabit bir koordinat yerine anlık irtifaya ($H_{\text{aktif}}$) ve dalış açısına ($\theta_{\text{dalış}}$) bağlı dinamik tetikleme denklemi kullanılır:
+   $$D_{\text{dalış}} = \text{target\_offset} + \frac{H_{\text{aktif}} - H_{\text{toparlanma}}}{\tan(\theta_{\text{dalış}})} + \text{trigger\_margin}$$
+3. **Finder Pattern ROI + PyZBar QR Pipeline'ı:** Tüm `1280x720` kareyi taramak yerine QR köşelerindeki üç bulucu desenden (*Finder Pattern*) ilgi bölgesi (**ROI**) kırpılır; **Sharpening + Otsu Binarization** uygulanarak `PyZBar` ile yüksek FPS'te çözülür.
+4. **Açısal Projeksiyon (`Visual Servoing`):** Kameradaki piksel merkez sapmaları ($c_x - c_{x,\text{mid}}$, $c_y - c_{y,\text{mid}}$), kamera görüş açıları ($FOV_h, FOV_v$) kullanılarak doğrudan `Yaw` ve `Pitch` açı hatalarına dönüştürülür:
+   $$\theta_{\text{yaw}} = \frac{c_x - c_{x,\text{mid}}}{c_{x,\text{mid}}} \times \frac{FOV_h}{2}, \qquad \theta_{\text{pitch}} = \frac{c_y - c_{y,\text{mid}}}{c_{y,\text{mid}}} \times \frac{FOV_v}{2}$$
+5. **Slew Limiting ve Yanal Sabitleme:** Dalış esnasında rüzgâr savrulmasını ve ani kontrol sıçramalarını önlemek için iki kontrol döngüsü arasındaki maksimum açı/hız değişimi (`max_yaw_delta`, `max_speed_delta`) sınırlandırılır ve `Roll` açısı dar tutulur.
+6. **Parametrik Konfigürasyon (`kamikaze_config.yaml`):** Dalış açısı, toparlanma irtifası, kamera FOV değerleri ve PID kazançları kod içine gömülmeyip dış konfigürasyon dosyasından okunur; böylece gerçek uçağın uçuş testlerinden gelen
