@@ -71,3 +71,24 @@ Bu bölümde Gazebo ve PX4 ortamına birden fazla sabit kanatlı İHA'nın (`ID`
 1. **Gerçekçi Yarışma Ortamı Testi:** TEKNOFEST Savaşan İHA sahasında gökyüzünde aynı anda rakip İHA'lar bulunur. `-i 1`, `-i 2` mimarisiyle Gazebo'ya hem kendi Kamikaze uçağımızı hem de havadaki hedef/rakip uçakları koyarak çakışma ve hedef ayrımı testleri yapabiliriz.
 2. **ROS 2 Düğümlerinde Namespace Uyumu:** Tek İHA'dan çoklu İHA testine geçildiğinde `offboard_control_node` ve `telemetry_subscriber_node` içindeki topic isimlerinin `/px4_1/fmu/...` yapısına uyarlanması gerekir.
 3. **Kaptan Sunumu İçin Tek Komutluk Demo:** Kaptanımıza Kamikaze simülasyonunu sunarken 5 farklı terminal açıp komut yazmak yerine hazırlayacağımız `astron_kamikaze_start.sh` betiği ile tüm sistemi tek komutla ayağa kaldırabiliriz.
+---
+
+## Bölüm 19: ROS 2 ile Canlı Telemetri Okuma, Yönelim (`Attitude`) Analizi ve Savaşan İHA Kullanım Senaryoları
+
+Bu bölümde ROS 2 düğümleri (`Node` / `Subscriber` mimarisi) üzerinden PX4 telemetri topic'lerine abone olunarak anlık konum, hız ve yönelim verilerinin okunması ile bu verilerin TEKNOFEST Savaşan İHA Kamikaze ve gerçek saha operasyonlarındaki kullanımı incelenmiştir.
+
+### Temel Teknik Kavramlar
+* **Temel Telemetri Topic'leri (`/px4_1/fmu/out/...` veya `/fmu/out/...`):**
+  * **`vehicle_local_position`:** Kalkış noktasına göre yerel $X, Y, Z$ konumu (NED koordinatı) ve eksenel hız bileşenleri ($V_x, V_y, V_z$).
+  * **`vehicle_global_position`:** Küresel GPS koordinatları (`Latitude`, `Longitude`, `Altitude`).
+  * **`vehicle_attitude`:** İHA'nın üç eksendeki anlık yönelim açıları:
+    * **`Roll` (Yatış):** Kanatların sağa/sola yatma açısı (dönüş manevraları için).
+    * **`Pitch` (Yunuslama):** Burnun aşağı/yukarı eğim açısı (**Kamikaze dalışı ve toparlanma için en kritik parametre**).
+    * **`Yaw` (Sapma):** Burnun pusula yönü (hedefe hizalanma için).
+  * **`vehicle_status`:** Motor kilit durumu (`ARMED` / `DISARMED`) ve aktif uçuş modu (`OFFBOARD` vb.).
+* **Neden MAVLink Yerine ROS 2 Görev Bilgisayarı?** Hızlı uçan sabit kanatlı İHA'larda (`25–30 m/s`) anlık görüntü işleme sonuçlarına göre saniyede onlarca kez yönelim ve hız düzeltmesi göndermek yer istasyonu gecikmesiyle yapılamaz; tüm karar döngüsü uçak üzerindeki görev bilgisayarında ROS 2 üzerinden koşmalıdır.
+
+### ASTRON Kamikaze ve Savaşan İHA Görevi İçin Çıkarımlar
+1. **Kamikaze Dalış Açısı (`Pitch`) Kontrolü:** Yerdeki QR hedefe dalış yaparken uçağın burun eğiminin (`Pitch`) kontrollü biçimde **`25° – 45°`** aralığına indirilmesi, QR kod okunduktan sonra ise pozitif `Pitch` komutuyla güvenli irtifada yeniden tırmanışa (**Pull-up**) geçilmesi gerekir.
+2. **Hız Yönetimi ($V_x, V_y, V_z$):** Dalış esnasında yerçekimi etkisiyle hız aşırı artarsa kamerada görüntü bulanıklaşır (motion blur) ve QR okunamaz; bu nedenle dalış fazında $V_z$ alçalma hızı ile gaz (throttle) dengesi telemetriden anlık izlenmelidir.
+3. **GPS Kaybı / Elektronik Harp Güvenliği (Dead Reckoning):** Savaşan İHA ortamında GPS sinyali kesilse dahi son bilinen konum, hız vektörü ($V_x, V_y, V_z$) ve `Attitude` (`Roll, Pitch, Yaw`) verilerinin loglanması sayesinde İHA tahmini konum hesaplayarak güvenli dönüş manevrası başlatabilir.
