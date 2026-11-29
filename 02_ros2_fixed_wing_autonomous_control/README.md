@@ -41,5 +41,5 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
        ros2 run astron_fixed_wing_ros2 offboard_ctrl
 
 ## Çalışan Simülasyon Videosu
-
-[<video src="./astron_ros2_github.mp4" controls width="100%"></video>](https://github.com/ebr8r/ASTRON-IHA-Masterclass/blob/main/02_ros2_fixed_wing_autonomous_control/astron_ros2_github.mp4?raw=true)
+[
+[<video src="./astron_ros2_github.mp4" controls width="100%"></video>](https://github.com/ebr8r/ASTRON-IHA-Masterclass/blob/main/02_ros2_fixed_wing_autonomous_control/astron_ros2_github.mp4?raw=true)](https://github.com/ebr8r/ASTRON-IHA-Masterclass/blob/main/02_ros2_fixed_wing_autonomous_control/astron_ros2_github.mp4)
