@@ -40,5 +40,8 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
 4. **Otonom Uçuş Kontrol Düğümü:**
        ros2 run astron_fixed_wing_ros2 offboard_ctrl
 
+   ### 📚 Eğitim Serisi ve Video Notları
+* [İHA Masterclass Video Notları (Bölüm 16+)](./video_notlari.md)
+
 ## Çalışan Simülasyon Videosu
 https://github.com/user-attachments/assets/5ffacc35-3acd-4678-8217-5c5b753448ab
