@@ -73,7 +73,7 @@ Bu bölümde Gazebo ve PX4 ortamına birden fazla sabit kanatlı İHA'nın (`ID`
 3. **Kaptan Sunumu İçin Tek Komutluk Demo:** Kaptanımıza Kamikaze simülasyonunu sunarken 5 farklı terminal açıp komut yazmak yerine hazırlayacağımız `astron_kamikaze_start.sh` betiği ile tüm sistemi tek komutla ayağa kaldırabiliriz.
 ---
 
-## Bölüm 19: ROS 2 ile Canlı Telemetri Okuma, Yönelim (`Attitude`) Analizi ve Savaşan İHA Kullanım Senaryoları
+## Bölüm 18: ROS 2 ile Canlı Telemetri Okuma, Yönelim (`Attitude`) Analizi ve Savaşan İHA Kullanım Senaryoları
 
 Bu bölümde ROS 2 düğümleri (`Node` / `Subscriber` mimarisi) üzerinden PX4 telemetri topic'lerine abone olunarak anlık konum, hız ve yönelim verilerinin okunması ile bu verilerin TEKNOFEST Savaşan İHA Kamikaze ve gerçek saha operasyonlarındaki kullanımı incelenmiştir.
 
@@ -92,3 +92,78 @@ Bu bölümde ROS 2 düğümleri (`Node` / `Subscriber` mimarisi) üzerinden PX4 
 1. **Kamikaze Dalış Açısı (`Pitch`) Kontrolü:** Yerdeki QR hedefe dalış yaparken uçağın burun eğiminin (`Pitch`) kontrollü biçimde **`25° – 45°`** aralığına indirilmesi, QR kod okunduktan sonra ise pozitif `Pitch` komutuyla güvenli irtifada yeniden tırmanışa (**Pull-up**) geçilmesi gerekir.
 2. **Hız Yönetimi ($V_x, V_y, V_z$):** Dalış esnasında yerçekimi etkisiyle hız aşırı artarsa kamerada görüntü bulanıklaşır (motion blur) ve QR okunamaz; bu nedenle dalış fazında $V_z$ alçalma hızı ile gaz (throttle) dengesi telemetriden anlık izlenmelidir.
 3. **GPS Kaybı / Elektronik Harp Güvenliği (Dead Reckoning):** Savaşan İHA ortamında GPS sinyali kesilse dahi son bilinen konum, hız vektörü ($V_x, V_y, V_z$) ve `Attitude` (`Roll, Pitch, Yaw`) verilerinin loglanması sayesinde İHA tahmini konum hesaplayarak güvenli dönüş manevrası başlatabilir.
+---
+
+## Bölüm 19: OpenCV ile ArUco/QR Tespiti, Kamera Kalibrasyonu ve Görsel Güdüm (Visual Servoing)
+
+Bu bölümde Gazebo dünyasına (`default.sdf`) gerçek ölçekli (`0.5 m x 0.5 m`) bir ArUco/QR hedef yerleştirilmesi, OpenCV kullanılarak kamera görüntüsünden hedefe olan 3 boyutlu mesafenin ($X, Y, Z$) hesaplanması ve oransal kontrolcü (`P-Controller`) ile otonom hedef merkezleme mantığı incelenmiştir.
+
+### Temel Teknik Kavramlar
+* **Gazebo Ortamına Hedef Yerleştirme (`default.sdf`):** Yarışma alanındaki yer hedefini simüle etmek için `PX4-Autopilot/Tools/simulation/gz/models` altındaki ArUco/QR modeli `default.sdf` dünya dosyasına `<include>` etiketi ve `<pose>x y z roll pitch yaw</pose>` koordinatlarıyla eklenir.
+* **Kamera Kalibrasyonu ve `Camera Matrix` (`/camera_info`):**
+  * Kameranın piksel cinsinden gördüğü QR kod boyutunu gerçek dünya metresine ($X, Y, Z$) dönüştürebilmek için lens odak uzaklığı ve optik merkez değerlerini içeren **Kalibrasyon Matrisi (`Camera Matrix`)** kullanılır.
+  * Gerçek kamerada satranç tahtası (chessboard) kalibrasyonu ile elde edilen bu matris, Gazebo simülasyonunda doğrudan **`gz topic -e -t /camera_info`** çıktısındaki `projection` / `K` matrisinden alınır.
+* **Fiziksel Boyut Tabanlı Mesafe Tahmini (`Marker Size` & `cv2.aruco`):**
+  * Hedefin gerçek fiziksel kenar uzunluğu (örneğin `0.5 m` veya TEKNOFEST QR hedef boyutu) ve sözlük tipi (`DICT_4X4_50`) koda girildiğinde, OpenCV `estimatePoseSingleMarkers` / `solvePnP` fonksiyonlarıyla İHA'nın hedefe olan yatay ($X, Y$) ve dikey ($Z$) uzaklığı metre cinsinden hesaplanır.
+* **Oransal Kontrol (`P-Controller`) ve Hız Sınırlama:**
+  * Kameradan okunan merkezleme hatası (`error_x`, `error_y`) bir `Kp` kazanç katsayısıyla çarpılarak kontrol komutuna dönüştürülür; hedefe yaklaştıkça düzeltme hızı küçülür.
+  * `Kp` katsayısı yüksek tutulursa uçak ani/sert salınımlar yapar; düşürüldüğünde ve maksimum hız limiti sınırlandığında çok daha kararlı yaklaşma sağlanır.
+* **Koordinat Dönüşümü ve Kamera Açısı Telafisi:**
+  * Gövdeye sabit (gimbalsız) kameralarda İHA'nın `Roll` ve `Pitch` yatış açıları hedefin görüntüdeki yerini kaydırır; doğru hedef konumu için telemetriden gelen `Attitude` açılarıyla geometrik düzeltme yapılmalıdır.
+  * Ayrıca global (NED) ve gövde (Body) eksenlerinin karışmaması için `Yaw` (bakış yönü) hizalaması kontrol edilmelidir.
+
+### ASTRON Kamikaze Görevi İçin Çıkarımlar
+1. **İki Aşamalı Kamikaze Yaklaşma Mimarisi (GPS + Görsel Güdüm):**
+   * Videoda vurgulandığı üzere uzak mesafeden kamera henüz QR kodu seçemez. Bu nedenle Kamikaze görevi iki aşamalı kurgulanmalıdır:
+     * **1. Aşama (Kaba Yaklaşma):** Sunucudan gelen hedef GPS koordinatına Offboard rota ile yaklaşılır ve uygun dalış irtifasına/koridoruna girilir.
+     * **2. Aşama (İnce Görsel Güdüm):** Kamera QR hedefi yakaladığı anda (`Corners/ID` tespit edildiğinde) kontrol **OpenCV P-Kontrolcü** döngüsüne devredilir ve burun yönelimi QR merkezine kilitlenir.
+2. **Sabit Kanat Kamera Montaj Açısı:** Döner kanatta kamera yere `90°` dik bakarken, sabit kanatlı uçağımız `25°–45°` açıyla dalış yapacağı için burun kamerasının gövdeye göre aşağı eğim açısı (`pitch mount offset`) hesaplamaya dahil edilmelidir.
+3. **Gazebo Simülasyon Ortamımızda QR Testi:** `default.sdf` içine yerleştireceğimiz QR/ArUco hedefi ile kendi `gz_rc_cessna` (veya `advanced_plane`) modelimiz üzerinde dalış + QR okuma senaryosunu birebir test edebiliriz.
+---
+
+## Bölüm 20: Bilgisayarlı Görü (Computer Vision) Temelleri, OpenCV ve Derin Öğrenme (CNN / YOLO)
+
+Bu bölümde görüntü işlemenin temel yapı taşları (piksel matrisleri, RGB/HSV renk uzayları, çözünürlük), OpenCV görüntü manipülasyonları, klasik Makine Öğrenmesi ile Derin Öğrenme (CNN) farkları ve gerçek zamanlı nesne tespiti modelleri (YOLO) incelenmiştir.
+
+### Temel Teknik Kavramlar
+* **Görüntü Matrisi, Piksel ve Renk Uzayları (`RGB` / `HSV`):**
+  * Dijital görüntüler, her hücresi `0–255` aralığında yoğunluk değeri alan 3 boyutlu (`Yükseklik x Genişlik x 3 Kanal`) matrislerden oluşur.
+  * **RGB** temel renk kanallarını tutarken, değişken dış ortam ışığında renk tabanlı hedef/işaret ayrımı için **HSV** (*Hue, Saturation, Value*) renk uzayı tercih edilir.
+* **Çözünürlük ve Gerçek Zamanlı Gecikme (FPS) Dengesi:** Yüksek çözünürlük (`600x600+`) uzak mesafedeki küçük hedeflerin tespit doğruluğunu artırır; ancak piksel sayısı arttıkça işlem yükü büyür ve uçuş bilgisayarı üzerindeki çıkarım (inference) süresi uzar.
+* **OpenCV (`cv2`):** Görüntü ön işleme, renk filtreleme, geometrik dönüşümler ve tespit edilen hedeflerin etrafına sınırlayıcı kutu (`Bounding Box` / annotation) çizimi için kullanılan temel görüntü işleme kütüphanesi.
+* **Makine Öğrenmesi (ML) vs. Derin Öğrenme (`CNN` / `YOLO`):**
+  * Klasik ML tablosal verilerde (`feature engineering` ile) yüksek verim sağlarken, milyonlarca piksel içeren ham kamera görüntülerinde evrişimli sinir ağları (**CNN** — *Convolutional Neural Networks*) otomatik öznitelik çıkarımı (`downsampling` / katmanlı filtreleme) yaparak nesne sınıflandırma ve konumlandırma gerçekleştirir.
+* **Model Eğitim Döngüsü ve Parametre Sayısı:**
+  * Etiketlenmiş veri seti (`Ground Truth` bounding box'lar) üzerinden **Forward Propagation** (tahmin), **Loss Function** (sınıf + konum hatası hesabı) ve **Backpropagation** (ağırlık güncelleme) adımlarıyla model eğitilir.
+  * Modeldeki **parametre sayısı** (milyon cinsinden ağırlıklar) arttıkça karmaşık hedefleri tanıma başarısı yükselir; ancak gerçek zamanlı İHA uçuşunda FPS düşmemesi için hafif/optimize mimariler (`YOLOv8n` / `YOLOv8s` gibi) seçilir.
+
+### ASTRON Kamikaze ve Savaşan İHA Görevi İçin Çıkarımlar
+1. **Hafif Model ve Yüksek FPS Zorunluluğu:** Sabit kanatlı İHA `25–30 m/s` hızla dalış yaparken görüntü işleme düğümünün milisaniyeler içinde (`30+ FPS`) yanıt vermesi gerekir; bu nedenle görev bilgisayarında düşük parametreli hafif modeller (`YOLO Nano/Small`) veya doğrudan klasik OpenCV/QR çözücüleri tercih edilmelidir.
+2. **Dış Ortam Işık ve Gölge Dayanıklılığı:** Yarışma sahasındaki güneş parlaması ve gölgelerden etkilenmemek için ham `RGB` görüntüsüne doğrudan güvenmek yerine `HSV` uzayı veya kontrast/parlaklık normalizasyonu uygulanmalıdır.
+3. **Çift Görevli Görüntü İşleme Hattı:** Savaşan İHA'da **havadaki rakip İHA kilitlenmesi** için YOLO tabanlı derin öğrenme modeli, **yerdeki Kamikaze QR hedefi** için ise yüksek hızlı OpenCV/QR/ArUco algılama hattı birlikte kurgulanabilir.
+---
+
+## Bölüm 21: Bilgisayarlı Görü Mimari Karşılaştırması ve İHA İçin Model Seçimi (YOLO, RT-DETR, Segmentation)
+
+Bu bölümde derin öğrenme tabanlı görüntü işleme mimarileri (Two-Stage, Single-Stage, Transformer ve Hibrit), görev türleri (Box Detection, Segmentation, Keypoint) ile gerçek zamanlı İHA operasyonları için hız–doğruluk (`FPS` vs. `mAP`) optimizasyonu incelenmiştir.
+
+### Temel Teknik Kavramlar
+* **Derin Öğrenme Mimari Türleri:**
+  * **İki Aşamalı (`Two-Stage` — R-CNN, Faster R-CNN, Mask R-CNN):** Önce aday bölgeleri önerir, ardından sınıflandırır. Doğruluğu çok yüksektir ancak gecikmesi fazla olduğu için yüksek hızlı İHA uçuşlarında tercih edilmez.
+  * **Tek Aşamalı (`Single-Stage` — YOLOv8, YOLOv11, SSD):** Görüntüyü tek geçişte ızgaralara (grid) bölerek anında sınıf ve konum tahmini üretir; yüksek FPS ve düşük gecikme sunduğu için gerçek zamanlı İHA sistemlerinin standardıdır.
+  * **Transformer & Hibrit Modeller (`RT-DETR`):** CNN ile öznitelik çıkarıp Transformer ile işleyen hibrit mimariler yüksek doğruluk sağlar; ancak yüksek parametre sayıları nedeniyle güçlü GPU gerektirir ve veri açlığı (`data hunger`) daha yüksektir.
+* **Görev Türleri:**
+  * **Box Detection (Sınırlayıcı Kutu):** Nesnenin merkez koordinatı, genişliği ve yüksekliğini ($x, y, w, h$) döndürür (Savaşan İHA hedef kilitleme için en hızlı yöntem).
+  * **Segmentation (`Semantic` / `Instance`):** Nesneyi piksel düzeyinde maskeler (arazi analizi ve hassas robotik kavrama için uygundur; İHA gerçek zamanlı kontrolü için ek işlem yükü getirir).
+* **Model Seçim ve Değerlendirme Metrikleri:**
+  * **`IoU` (*Intersection over Union*) & `mAP` (*Mean Average Precision*):** Modelin çizdiği tahmin kutusunun gerçek etiketle (`Ground Truth`) örtüşme oranını ve genel tespit doğruluğunu ölçer.
+  * **`FPS`, `Latency` (ms) ve `GFLOPs`:** Saniyede işlenen kare sayısı ve milisaniye cinsinden gecikme süresi.
+  * **Model Ölçekleri (`Nano`, `Small`, `Medium`, `Large`, `XLarge`):** Parametre sayısı (`2.4M` $\rightarrow$ `55M+`) büyüdükçe VRAM/işlem yükü ve gecikme katlanarak artar; ancak doğruluk artışı aynı oranda büyümez.
+  * **`Epoch` & `Overfitting` (Aşırı Öğrenme):** Veri setinin model üzerinden kaç tur geçirildiğini ifade eder; aşırı eğitim modelin ezber yapmasına ve sahadaki farklı ışık/açı koşullarındaki hedefleri kaçırmasına yol açar.
+
+### ASTRON Kamikaze ve Savaşan İHA Görevi İçin Çıkarımlar
+1. **Gerçek Zamanlı Uçuş İçin `Single-Stage` (`YOLOv8n / YOLOv11n`) Seçimi:** Sabit kanatlı İHA'da `38 ms` altı gecikme (`30–60 FPS`) yakalamak için ağır `Large/XLarge` veya saf Transformer modelleri yerine **CNN tabanlı hafif `Nano` veya `Small` ölçekli YOLO modelleri** kullanılmalıdır.
+2. **Savaşan İHA vs. Kamikaze Görev Ayrımı:**
+   * Havadaki hareketli rakip İHA takibinde **Box Detection (`YOLOv8n/v11n`)** ile merkez koordinat ($x, y$) çıkarımı en düşük gecikmeyi sağlar.
+   * Yerdeki **Kamikaze QR** hedefinde ise ağır bir derin öğrenme modelini çalıştırmak yerine doğrudan deterministik **OpenCV / `pyzbar` / ArUco** çözücüsü kullanmak görev bilgisayarının CPU/GPU kaynağını korur.
+3. **Eğitim ve Veri Seti Disiplini:** Kendi veri setimizi eğitirken `COCO` mAP skorlarından ziyade saha koşullarına (farklı irtifa, eğim açısı ve güneş ışığı) uygun dengeli veri üretimine ve `Overfitting`'i önleyecek erken durdurma (`Early Stopping`) stratejisine odaklanılmalıdır.
