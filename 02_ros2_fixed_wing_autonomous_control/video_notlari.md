@@ -4,7 +4,7 @@ Bu klasör, İHA Masterclass eğitim serisinin 16. bölümünden itibaren ele al
 
 ---
 
-## Bölüm 16: Havada "8" Çizme Görevi (Döner Kanat vs. Sabit Kanat)
+## Bölüm 15: Havada "8" Çizme Görevi (Döner Kanat vs. Sabit Kanat)
 
 Bu bölümde **MAVSDK Mission Plan** kullanılarak hem döner kanat hem de sabit kanat İHA'lara ara noktalar (`MissionItem`) üzerinden havada "8" rotası çizdirilmiş ve iki hava aracının fiziksel manevra farkları incelenmiştir.
 
