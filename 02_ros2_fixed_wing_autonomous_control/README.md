@@ -25,11 +25,21 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
 - Micro-XRCE-DDS-Agent & `px4_msgs` paketi
 
 ### Paketin Derlenmesi
-```bash
-cd ~/ws_px4
-colcon build --packages-select astron_fixed_wing_ros2
-source install/setup.bash
-```
-## Çalışan Simülasyon Videosu:
-https://github.com/user-attachments/assets/e4937f9c-561c-40c1-8459-9fa04136b7dc
+    cd ~/ws_px4
+    colcon build --packages-select astron_fixed_wing_ros2
+    source install/setup.bash
 
+### Simülasyonun Başlatılması (4 Terminal Sekmesi)
+1. **DDS Köprüsü:**
+       MicroXRCEAgent udp4 -p 8888
+2. **PX4 SITL & Gazebo Sabit Kanat Simülasyonu:**
+       cd ~/PX4-Autopilot && make px4_sitl gz_rc_cessna
+   *(PX4 konsolu `pxh>` açıldığında GCS bağlantısı zorunluluğunu kapatmak için: `param set NAV_DLL_ACT 0` ve `param set COM_RCL_EXCEPT 4`)*
+3. **Telemetri Dinleyici Düğüm:**
+       ros2 run astron_fixed_wing_ros2 telemetry_sub
+4. **Otonom Uçuş Kontrol Düğümü:**
+       ros2 run astron_fixed_wing_ros2 offboard_ctrl
+
+## Çalışan Simülasyon Videosu
+
+[https://github.com/user-attachments/assets/e493f19c-581c-49c1-8459-9fa94136b7dc](https://github.com/user-attachments/assets/e493f19c-581c-49c1-8459-9fa94136b7dc)
