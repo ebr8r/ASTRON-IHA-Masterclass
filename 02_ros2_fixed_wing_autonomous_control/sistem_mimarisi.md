@@ -1,6 +1,3 @@
-### 2. Dosya: `02_ros2_fixed_wing_autonomous_control/sistem_mimarisi.md`
-
-```markdown
 # Sabit Kanatlı İHA Otonom Kontrol Sistem Mimarisi
 
 Bu doküman, **PX4 Autopilot (SITL)**, **Gazebo**, **Micro-XRCE-DDS** ve **ROS 2 Humble** tabanlı sabit kanatlı İHA otonom kontrol sisteminin veri akışını ve düğüm (node) yapısını açıklamaktadır.
