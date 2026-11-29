@@ -42,4 +42,4 @@ Bu klasör, **Ubuntu 22.04**, **ROS 2 Humble**, **PX4 Autopilot SITL** ve **Gaze
 
 ## Çalışan Simülasyon Videosu
 
-[https://github.com/user-attachments/assets/e493f19c-581c-49c1-8459-9fa94136b7dc]
+[https://github.com/user-attachments/assets/e493f19c-581c-49c1-8459-9fa94136b7dc](https://github.com/user-attachments/assets/e493f19c-581c-49c1-8459-9fa94136b7dc)
