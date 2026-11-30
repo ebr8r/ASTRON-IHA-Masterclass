@@ -1,6 +1,6 @@
 # İHA Masterclass — İleri Görev Planlama, Sensörler ve Görüntü İşleme Notları
 
-Bu klasör, İHA Masterclass eğitim serisinin 16. bölümünden itibaren ele alınan otonom görev planlama (Mission Plan), sabit kanat uçuş kısıtları, kamera/sensör entegrasyonu ve görüntü işleme konularının **ASTRON Savaşan İHA (Sabit Kanat)** projesine uyarlanmış teknik notlarını içerir.
+Bu klasör, İHA Masterclass eğitim serisinin 15. bölümünden itibaren ele alınan otonom görev planlama (Mission Plan), sabit kanat uçuş kısıtları, kamera/sensör entegrasyonu ve görüntü işleme konularının **ASTRON Savaşan İHA (Sabit Kanat)** projesine uyarlanmış teknik notlarını içerir.
 
 ---
 
