@@ -128,3 +128,39 @@ TEKNOFEST Savaşan İHA literatüründeki açık kaynak çalışmalar incelendi�
    $$\theta_{\text{yaw}} = \frac{c_x - c_{x,\text{mid}}}{c_{x,\text{mid}}} \times \frac{FOV_h}{2}, \qquad \theta_{\text{pitch}} = \frac{c_y - c_{y,\text{mid}}}{c_{y,\text{mid}}} \times \frac{FOV_v}{2}$$
 5. **Slew Limiting ve Yanal Sabitleme:** Dalış esnasında rüzgâr savrulmasını ve ani kontrol sıçramalarını önlemek için iki kontrol döngüsü arasındaki maksimum açı/hız değişimi (`max_yaw_delta`, `max_speed_delta`) sınırlandırılır ve `Roll` açısı dar tutulur.
 6. **Parametrik Konfigürasyon (`kamikaze_config.yaml`):** Dalış açısı, toparlanma irtifası, kamera FOV değerleri ve PID kazançları kod içine gömülmeyip dış konfigürasyon dosyasından okunur; böylece gerçek uçağın uçuş testlerinden gelen aerodinamik verilere göre kod değiştirmeden kalibrasyon yapılabilir.
+## 8. Doğrulama, Test Stratejisi ve Simülasyon Bulguları
+
+Otonom kamikaze algoritmasının sahaya çıkmadan önce hatasız çalıştığını doğrulamak için kademeli bir test hiyerarşisi uygulanır:
+
+* **Seviye 1 — Görüntü İşleme ve QR Doğrulama (Offline / Bench Test):** Farklı mesafe, eğim ve ışık/bulanıklık koşullarındaki test kareleriyle Finder Pattern ROI kırpma, keskinleştirme + Otsu eşikleme ve `PyZBar` / `OpenCV` çözümleme süreleri ölçülür; `qr_seen_*.jpg` ve `qr_success_*.jpg` kanıt kayıtlarının doğruluğu kontrol edilir.
+* **Seviye 2 — Yazılım-İçi Simülasyon (SITL — PX4 + ROS 2 Humble):** `MicroXRCEAgent` üzerinden `/fmu/out/vehicle_local_position_v1` ve `/fmu/out/vehicle_status_v5` telemetri akışları dinlenerek 4 fazlı durum makinesinin (`1_TAKEOFF_CLIMB` → `2_APPROACH_TARGET` → `3_KAMIKAZE_DIVE` → `4_PULLUP_RECOVERY`) geçiş mantığı test edilir.
+* **Seviye 3 — Uçuş Öncesi Kısıt ve Köprü Doğrulaması:** Simülasyon ortamında `Preflight Fail` / GCS bağlantısı, `Offboard` ve `Arm` geçiş koşulları ile `ros_gz_bridge` kamera sensör topic eşleşmelerinin izole olarak doğrulanmasıyla, görev algoritması ile platform/köprü kaynaklı aksaklıklar birbirinden ayrılır.
+* **Seviye 4 — Uçuş Testi ve Telemetri Kaydı:** Düşük irtifa ve güvenli koridorda yapılan test uçuşlarında `airspeed` / `groundspeed` rüzgâr tahmini, `max_yaw_delta` ve `max_speed_delta` slew limitleri ile `20 m` emniyet irtifasında çift tetiklemeli Pull-Up tepkisi ROS 2 logları ve sunucu zaman damgalı paketlerle doğrulanır.
+
+---
+
+## 9. Sunucu Haberleşme Protokolü ve Veri Paketi Yapısı
+
+Dalış ve QR okuma fazında elde edilen verilerin yarışma telemetri sunucusuna tutarlı ve izlenebilir biçimde aktarılması için standart bir payload yapısı kullanılır:
+
+* **Zorunlu Alanlar:** Okunan QR kod metni, okuma anındaki GNSS/yerel konum koordinatları (`enlem`, `boylam`, `irtifa`), piksel/açısal hedef sapma bilgisi ve sunucu saatiyle senkronize zaman damgası.
+* **Tekrar Gönderim ve Gecikme Yönetimi:** Geçici ağ gecikmelerinde veri kaybını önlemek için gönderim onayı (`ACK`) alınana kadar kuyruklu yeniden deneme mekanizması işletilir; QR okuma anında yerel `qr_success_*.jpg` kaydı alınarak hakem/telemetri doğrulaması için saklanır.
+
+---
+
+## 10. Önerilen Dizin ve Modül Yapısı (`astron_fixed_wing_ros2`)
+
+Kod tabanının tek parça betikler yerine bakım yapılabilir, modüler bir ROS 2 yapısında tutulması önerilir:
+
+```text
+astron_fixed_wing_ros2/
+├── config/
+│   └── kamikaze_config.yaml        # Dalış açısı, emniyet irtifası, FOV, slew limitleri ve PID kazançları
+├── astron_fixed_wing_ros2/
+│   ├── fsm_controller_node.py      # 4 fazlı durum makinesi, Offboard & yaw/pitch görsel güdüm
+│   ├── qr_detector_pipeline.py     # Finder Pattern ROI, keskinleştirme, Otsu ve PyZBar/OpenCV hattı
+│   ├── wind_estimator.py           # Airspeed - groundspeed rüzgâr vektörü ve dalış mesafe hesabı
+│   └── telemetry_client.py         # Zaman damgalı sunucu bildirimi ve kanıt görseli kaydı
+├── launch/
+│   └── kamikaze_mission.launch.py
+└── README.md
