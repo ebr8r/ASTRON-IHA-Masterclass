@@ -1,0 +1,40 @@
+# 📚 Ek Çalışma: ASTRON Savaşan İHA Sistem Mimarisi ve Teknik Terimler Rehberi
+
+Bu doküman; **ASTRON Savaşan İHA** projesinde kullanılan donanım, yazılım, haberleşme protokolleri ve simülasyon bileşenlerinin ne işe yaradığını, aralarındaki veri akışını ve benzer teknolojiler arasındaki farkları özetlemek amacıyla hazırlanmıştır.
+
+---
+
+## 1. Sistem Mimarisi ve Veri Akış Şeması
+
+ASTRON otonom görev sisteminde görüntü işleme, görev kararı ve uçuş kontrolü aşağıdaki katmanlı yapıda birbirine bağlanır:
+
+```text
++-------------------------------------------------------------------+
+|                     GÖRÜNTÜ VE GÖREV KATMANI                      |
+|                                                                   |
+|  [Kamera Sensörü] ---> [OpenCV + ArUco/QR] ---> [ROS 2 Node]     |
+|     (Görüntü)           (Hedef / Hata)         (4 Fazlı Mantık:   |
+|                                                 Yaklaş/Dal/QR/Pull-Up)
++--------------------------------+----------------------------------+
+                                 |
+                     ROS 2 Topic / Publisher
+                     (Örn: /fmu/in/trajectory_setpoint)
+                                 v
+                  [Micro XRCE-DDS Agent (Çevirmen)]
+                                 ^
+                                 | XRCE-DDS / Seri & UDP Hattı
+                                 v
++-------------------------------------------------------------------+
+|                   UÇUŞ KONTROL KATMANI (PX4)                      |
+|                                                                   |
+|  [Pixhawk / Cube Orange Donanımı]  <--->  [QGroundControl]        |
+|   - Sensörler (IMU, Baro, GPS)            (İzleme, Parametre,     |
+|   - Motor/Servo Çıkışları                 Mod / Emniyet Ekranı)  |
+|   - Offboard / Fail-Safe / Pull-Up                                |
++--------------------------------+----------------------------------+
+                                 ^
+                                 | Simülasyon Modunda (SITL)
+                                 v
+             [Gazebo]  <--->  [PX4 SITL (Sanal Otopilot)]
+           (3B Dünya, Fizik,           (Gerçek donanım olmadan
+            VTOL/İHA, QR)               çalışan PX4 yazılımı)
