@@ -210,3 +210,71 @@ $\rightarrow$ *Bağlantı: Tüm bu algılama, 100 m üzeri dalış-toparlanma ve
 * **HITL (`Hardware-In-The-Loop`):** Gerçek Jetson ve Pixhawk donanımlarının, simülatörden gelen sanal uçuş ortamıyla birlikte gerçek zamanlı çalıştırıldığı test aşamasıdır.
 * **ROSBag / PX4 ULog:** Uçuş ve simülasyon sırasında geçen tüm ROS 2 mesajlarının (`ROSBag`) ve otopilot sensör/mod kayıtlarının (`ULog`) sonradan analiz edilmek üzere saklandığı kayıt dosyalarıdır.
 * **Sim-to-Real Gap:** Simülasyon ortamındaki ideal koşullar (ışık, titreşim, rüzgâr) ile gerçek saha uçuşu arasındaki fiziksel farktır.
+# ASTRON SAVAŞAN İHA — OTONOM KAMİKAZE SORU-CEVAP VE SUNUM REHBERİ
+
+> **Soru:** *"Bize kamikaze görevini baştan sona, adım adım algoritma gibi özetler misin? Kalkıştan itibaren ne yapıyoruz, hangi koşullarda nasıl dallanıyoruz?"*  
+> *(Not: Aşağıdaki metin, kaptan/jüri sorularına verilen yanıtları, baştan sona anlatım yapısını ve konuşma özetini tek yerde toplu okumak için hazırlanmıştır.)*
+
+---
+
+## 1. Kaptan Soru-Cevap Notları
+
+### 1.1. 4 Fazlı Kamikaze Nedir?
+* **Özeti:** Dalış görevini tek bir komut yerine sırayla `TAKEOFF_CLIMB` (en az 100 m irtifaya çıkış) $\rightarrow$ `APPROACH_TARGET` (rüzgâr telafili düz yaklaşma koridoru) $\rightarrow$ `KAMIKAZE_DIVE` (25°–35° kontrollü dalış ve QR okuma) $\rightarrow$ `PULLUP_RECOVERY` (çift tetiklemeli güvenli tırmanış) olarak dört ayrı aşamaya bölen bir durum makinesi (`FSM`) yapısıdır.
+* **Geçiş Mantığı:** Her fazın net çıkış koşulu vardır; uçak `>= 100 m` irtifaya çıkmadan dalışa başlamaz, sabit kanat dönüş yarıçapına göre geriden hizalanır, dalışta piksel sapmasıyla merkezlenir ve QR okunduğunda VEYA alt emniyet sınırına inildiğinde gecikmeden `Pull-Up` yapar.
+
+### 1.2. Kaç Derece Açıyla Dalış Yapacağımızı Nereden Biliyoruz? Tahmin mi, Şartnamede mi Yazıyor?
+* **Özeti:** Şartnamede sabit bir dalış açısı (örneğin `30°`) yazmaz; `25°–35°` (örneğin `30°`) bandı uçağın geometrisine ve uçuş fiziğine dayanan bir mühendislik tasarım aralığıdır, rastgele bir tahmin değildir.
+* **Dayanakları:**
+  1. Hedefin çevresindeki `45°` eğimli ve `3 m` yüksekliğindeki koruma plakalarının görüşü kapatmaması.
+  2. Dalış hızının, hareket bulanıklığının (`motion blur`) ve `Pull-Up` toparlanma mesafesinin aşırı büyümemesi.
+  3. Sabit kanatlı İHA'nın kendi aerodinamik yapısına göre `SITL` ve saha testleriyle kesin açının kalibre edilmesi.
+
+### 1.3. QR Okunmazsa Ne Yapacağız?
+* **Özeti:** Hedefi aramak veya okumak için yere inmek yerine alt emniyet irtifasında (`Safety Floor` / `Pull-Up Margin`) gecikmeden `Pull-Up` yapıp güvenli irtifaya çıkarız.
+* **Detayları:** Okunamayan QR için sunucuya paket göndermeyerek hatalı kamikaze cezası yemeyiz; `qr_seen` / log ve video kayıtlarıyla neden okunamadığını analiz eder, tur/süre uygunsa yaklaşma açısını ve rüzgâr telafisini güncelleyip yeni geçiş planlarız.
+
+### 1.4. `XRCE-DDS` (`xrsd` diye duyulan) Kullanacağız Dedi, Bu Ne Anlama Geliyor?
+* **Özeti:** Görev bilgisayarındaki (Jetson) `ROS 2` düğümleri ile otopilot (Pixhawk/Cube üzerindeki `PX4`) arasındaki düşük gecikmeli haberleşme köprüsü olan `Micro XRCE-DDS` (`MicroXRCEAgent` + `uxrce_dds_client` + `px4_msgs`) kastedilir.
+* **Detayları:** Eski MAVROS yaklaşımı yerine daha hafif ve doğrudan iletişimi sağlar; simülasyonda (`SITL`) çoğunlukla UDP üzerinden, sahada (`HITL` / uçuş) ise seri/USB hattı üzerinden çalışır ve `Heartbeat` koparsa `PX4` güvenli moda (`Loiter` / `RTL`) geçer.
+
+### 1.5. `UDP` Ne Demek?
+* **Özeti:** Bağlantı kurma (`handshake`) ve kaybolan paketi sıra/teslimat garantisiyle yeniden gönderme beklemesi yapmadan paketi en hızlı şekilde ileten düşük gecikmeli ağ protokolüdür (`User Datagram Protocol`).
+* **Detayları:** Anlık telemetri, kontrol ve simülasyon (`SITL`) köprülerinde TCP'ye kıyasla daha düşük gecikme sunar; çünkü eski gecikmiş bir paketi beklemek yerine en güncel verinin hızla akması önemlidir.
+
+### 1.6. Haberleşme Ekibinden Konum Gelecek, Kamikazede Bunu Nerede Kullanacağız?
+* **Özeti:** Yarışma sunucusundan gelen sabit yer hedefinin (`2 m x 2 m` QR + `45° / 3 m` koruma plakaları) konumunu, uçağı `>= 100 m` irtifada doğru yaklaşma koridoruna sokmak ve dalış başlangıç bölgesini belirlemek için kaba yönelimde kullanırız.
+* **Detayları:** GPS sapması ve rüzgâr nedeniyle yalnızca koordinata güvenmeyiz; hedefe yaklaşıp QR kadraja girdiğinde son hizalamayı ve okumayı kameradan gelen piksel sapması ($\Delta x, \Delta y$) ile yaparız.
+
+### 1.7. `ROS` Kullanacağız Dedi, Burada Neyden Bahsetti?
+* **Özeti:** Görev bilgisayarındaki kamikaze yazılımını (görüntü işleme, 4 fazlı görev durum makinesi, haberleşme/paket yönetimi) ayrı düğümlere (`node`) bölüp `topic` mesaj kanallarıyla birbirine bağlayan `ROS 2` yazılım altyapısı kastedilir.
+* **Detayları:** Düğümlerin ayrık çalışması hata ayıklamayı ve geliştirmeyi kolaylaştırır; bu `ROS 2` düğümleri `Micro XRCE-DDS` üzerinden `PX4` ile konuşur.
+
+### 1.8. QR Bulunmazsa Nasıl Bulacağız?
+* **Özeti:** Sunucudan gelen hedef konumuna göre yaklaşma koridorunu ve kamera arama alanını hizalar, görüntüde köşe desenleri (`Finder Pattern`) bulunamazsa tam kare (`Fallback`) tarama ve `Otsu` kontrast iyileştirmesine geçeriz. Dalışta QR hiç bulunamazsa alt emniyet irtifasında paket göndermeden `Pull-Up` yapıp yukarı çıkar, rüzgâr/açı düzeltmesiyle uygun koşulda ikinci geçiş deneriz.
+
+### 1.9. Kamikaze Görevinde Bir Problemi Bulup Nasıl Çözeceksiniz?
+* **Özeti:** Önce `ROSBag`, `PX4 ULog` ve `qr_seen` / `qr_success` kayıtlarıyla problemin hangi katmanda (görüntü, görev mantığı, haberleşme, uçuş) olduğunu ayırıp kök nedeni buluruz; havada önce `Pull-Up` ve `failsafe` ile emniyeti korur, hatalı paket cezasından kaçınırız; ardından sorunu `Bench` veya `SITL` ortamında yeniden üretip kodu/parametreyi düzeltir ve kademeli testle doğrulayıp sahaya alırız.
+
+### 1.10. `Offline / Bench` Testi ve Kayıt/Emniyet/Test Terimleri Ne Demek?
+* **Offline test:** Kayıtlı veya sentetik karelerle görüntü/QR algoritmasını bilgisayarda ölçmek.
+* **Bench test:** Kamera, görev bilgisayarı ve otopilotu uçuş öncesi masada veya sahada yerde gerçek koşullarla test etmek.
+* **`ROSBag` / `PX4 ULog`:** `ROS 2` mesaj kayıtları (`ROSBag`) ve `PX4` otopilot uçuş kayıtları (`PX4 ULog`).
+* **`qr_seen` / `qr_success`:** QR kodun tespit edildiği (`seen`) ve şifresinin okunduğu (`success`) anların kanıt görselleri.
+* **`Pull-Up` / `Failsafe` / Hatalı paket cezası:** Dalıştan güvenli çıkış (`Pull-Up`), bağlantı/sistem arızasında otopilot/kumanda emniyet koruması (`Failsafe` — `Loiter`, `RTL`, `RC Override`) ve şart/süre dışı pakette uygulanan ceza (`hatalı kamikaze cezası`).
+* **`SITL` / Kademeli test:** Yazılım-içi simülasyon (`SITL`) ve riski adım adım azaltan sıralı test yaklaşımı (`Offline/Bench` $\rightarrow$ `SITL` $\rightarrow$ `HITL` $\rightarrow$ kademeli saha uçuşu).
+
+### 1.11. Sistematik, Algoritma Gibi Baştan Sona Anlat
+* **Özeti:** `>= 100 m` irtifaya tırmanış $\rightarrow$ sunucudan hedef konumunu alıp rüzgâr telafili düz yaklaşma koridoruna girme $\rightarrow$ `25°–35°` açıyla dalışa geçip tek kamerayla QR okuma $\rightarrow$ QR okunursa dalış bitiş zamanı ve şifreli metinle paketi dalış bitiminden en geç `2 saniye` içinde sunucuya yollayıp `Pull-Up` yapma (`±1 s` kontrol penceresinde Hedef Vuruş Alanı ve okunabilirlik hedefi), QR okunmazsa paket göndermeden alt emniyet irtifasında `Pull-Up` yapma $\rightarrow$ güvenli tırmanış/tur akışı ve otonom iniş ile görevi tamamlayıp `10 dakika` içinde değerlendirme videosunu teslim etme adımlarını sırasıyla işletiriz.
+
+---
+
+## 2. "Kamikazeyi Anlat" Dendiğinde İzlenecek Anlatım Yapısı
+
+### 2.1. Giriş: Görevin Amacı ve Şartname Çerçevesi
+* **Amaç:** Sabit kanatlı İHA'nın otonom uçuş akışı içinde, yerdeki `2 m x 2 m` QR kod hedefine kontrollü dalış yaparak şifreli metnini okuması, dalış bitiş zamanı ve şifreli metni içeren paketi dalış bitiminden en geç `2 saniye` sonrasına kadar yarışma sunucusuna göndermesi ve güvenli şekilde dalıştan ayrılıp (`Pull-Up`) otonom inişle görevi tamamlamasıdır.
+* **Temel Şartname Sınırları:**
+  * Dalış başlangıç irtifası kalkış pistine göreli **en az 100 m** olmalıdır.
+  * QR kodun çevresinde düz uçuşta okumayı engellemek için **`45°` eğimli ve `3 m` yüksekliğinde** koruma plakaları bulunur; her turda QR kod yenilenir.
+  * Kilitlenme (Dogfight) ve kamikaze görevlerinde **aynı optik kamera** kullanılır; kamikaze görevinde **Lidar/Radar gibi ek sensör kullanılmaz**.
+  * Değerlendirmede **dalış bitiş zamanının 1 saniye öncesi ve 1 saniye sonrası** (`2 saniyelik` pencere) incelenir; bu aralıkta en az 1 karede QR sınırlarının tamamı Hedef Vuruş Alanı'nda ve en az 1 kare
