@@ -277,4 +277,30 @@ $\rightarrow$ *Bağlantı: Tüm bu algılama, 100 m üzeri dalış-toparlanma ve
   * Dalış başlangıç irtifası kalkış pistine göreli **en az 100 m** olmalıdır.
   * QR kodun çevresinde düz uçuşta okumayı engellemek için **`45°` eğimli ve `3 m` yüksekliğinde** koruma plakaları bulunur; her turda QR kod yenilenir.
   * Kilitlenme (Dogfight) ve kamikaze görevlerinde **aynı optik kamera** kullanılır; kamikaze görevinde **Lidar/Radar gibi ek sensör kullanılmaz**.
-  * Değerlendirmede **dalış bitiş zamanının 1 saniye öncesi ve 1 saniye sonrası** (`2 saniyelik` pencere) incelenir; bu aralıkta en az 1 karede QR sınırlarının tamamı Hedef Vuruş Alanı'nda ve en az 1 kare
+  * Değerlendirmede **dalış bitiş zamanının 1 saniye öncesi ve 1 saniye sonrası** (`2 saniyelik` pencere) incelenir; bu aralıkta en az 1 karede QR sınırlarının tamamı Hedef Vuruş Alanı'nda ve en az 1 karede okunabilir olmalıdır.
+  * Paket gönderip şartları sağlamamak **hatalı kamikaze cezasına**, alan boşaltma sonrası **10 dakika** içinde video teslim etmemek **alan işgal cezasına** yol açar; kaza-kırım yaşanırsa otonom iniş yapılamadığı için görev tamamlanmış sayılmaz.
+
+### 2.2. Donanım ve Yazılım Mimarisi
+* **Donanım:** Görev bilgisayarı (örneğin `Jetson`), uçuş kontrol kartı (`Pixhawk / Cube` üzerinde `PX4`), dalış açısına uyumlu sabit montajlı **tek optik kamera** (`720p @ 60 FPS`, yüksek `Shutter Speed` örn. `>= 1/1000 s`, sabit pozlama), haberleşme/telemetri hattı ve güvenlik pilotu için `RC` kumanda.
+* **Yazılım ve Haberleşme:** Ubuntu Linux üzerinde `ROS 2` düğümleri (`qr_detector_pipeline`, `fsm_controller_node`, `telemetry_sender_node`), `px4_msgs` mesaj tipleri ve `Micro XRCE-DDS` (`MicroXRCEAgent` $\leftrightarrow$ `uxrce_dds_client`) köprüsü. Simülasyonda (`SITL`) çoğunlukla `UDP` üzerinden, sahada ise seri/USB hattı üzerinden bağlanır.
+* **Görüntü Hattı:** Ağır derin öğrenme modelleri yerine hafif ve deterministik bir boru hattı (`Grayscale` $\rightarrow$ `Finder Pattern` ile `ROI` kırpma $\rightarrow$ keskinleştirme + `Otsu` eşikleme $\rightarrow$ öncelikli `PyZBar`, yedek `OpenCV` çözümleyici, gerekirse tam kare `Fallback`).
+
+### 2.3. Sistematik Algoritma Akışı (Adım Adım ve Olasılıklarla)
+1. **Tırmanış (`>= 100 m` İrtifa):** İHA otonom kalkıştan sonra **en az 100 m** (örneğin `110–120 m AGL`) başlangıç irtifasına çıkar. İrtifa doğrulanmadan dalış başlatılmaz.
+2. **Hedef Konumu ve Yaklaşma Koridoru:** Yarışma sunucusundan gelen sabit hedef konumuna göre yaklaşma hattı kurulur. Sabit kanatlı İHA'nın dönüş yarıçapı ve rüzgâr sürüklenmesi (`airspeed – groundspeed` farkı) hesaba katılarak hedefin gerisinden düz yaklaşma koridoruna girilir. Konum gelmez veya koridora oturulamazsa keskin manevra yapılmayıp güvenli tur/iniş akışına dönülür.
+3. **Kontrollü Dalış (`25°–35°` Bandı):** Şartnamede sabit açı yazmasa da `45° / 3 m` koruma plakalarının görüşünü kapatmayacak, dalış hızını ve `motion blur` riskini aşırı artırmayacak ve `Pull-Up` toparlanmasına pay bırakacak `25°–35°` (örneğin `30°`) mühendislik aralığıyla dalışa geçilir; gaz güvenli seviyeye çekilir. Kameradaki piksel sapmasıyla ($\Delta x, \Delta y$) yönelim ince ayarı yapılır.
+4. **QR Okuma ve Dallanmalar:**
+   * **QR okunduysa:** `qr_success_*.jpg` kaydedilir; **dalış bitiş zamanı** ve **QR içindeki şifreli metin** pakete eklenip **en geç 2 saniye** içinde sunucuya gönderilir (`2 saniyeyi` aşmayan kısa zaman aşımlı tekrar deneme yapılabilir, kayıtlar yerel diske alınır). Hemen ardından `Pull-Up` başlatılır.
+   * **QR okunmazsa / bulunamazsa:** Yere inmek yerine alt emniyet irtifasında (`Safety Floor` / `Pull-Up Margin`) gecikmeden `Pull-Up` yapılır. Hatalı kamikaze cezası yememek için **paket gönderilmez**; `qr_seen` / loglarla neden okunamadığı incelenir, tur uygunsa rüzgâr/açı düzeltmesiyle yeni geçiş planlanır.
+   * **Bağlantı/sistem aksarsa:** `Heartbeat` kesilirse `PX4` `Loiter`/`RTL` ile emniyete alır, güvenlik pilotu `RC Override` ile müdahale edebilir.
+5. **Toparlanma (`Pull-Up`), Otonom İniş ve Video Teslimi:** Güvenli irtifaya çıkıldıktan sonra tur kurallarına göre otonom uçuş ve **otonom iniş** tamamlanır; alan boşaltma sonrası **10 dakika** içinde değerlendirme videosu teslim edilir.
+
+### 2.4. Test, Hata Analizi ve Kapanış
+* **Kademeli Doğrulama:** `Offline / Bench` testleri $\rightarrow$ `SITL` (`Gazebo` + `PX4` + `ROS 2`) $\rightarrow$ `HITL` (gerçek `Jetson` + `Pixhawk`) $\rightarrow$ kademeli saha uçuşu sırasıyla ilerlenir.
+* **Problem Çözme:** Uçuş sonrası `ROSBag`, `PX4 ULog`, `qr_seen`/`qr_success` ve video kayıtlarıyla sorunun hangi katmanda olduğu ayrılır, `Bench`/`SITL`'de tekrar üretilip düzeltilir ve kademeli testle doğrulanır.
+
+---
+
+## 3. Konuşmada Kullanabileceğin Akıcı Özet Metin
+
+> *"Kamikaze görevinde sabit kanatlı İHA'mız önce kalkış pistine göreli en az 100 metre irtifaya çıkıyor; ek Lidar veya Radar sensörü kullanmadan, kilitlenme kamerasını dalışa uygun açıyla kullanarak ilerliyoruz. Yarışma sunucusundan gelen hedef konumuna göre dönüş yarıçapı ve rüzgârı hesaba katarak düz yaklaşma koridoruna giriyor, ardından 45 derecelik ve 3 metrelik koruma plakalarının görüşünü engellemeyecek, hızı ve bulanıklığı aşırı artırmayacak şekilde belirlediğimiz 25–35 derecelik mühendislik aralığındaki açıyla dalışa geçiyoruz. Görev bilgisayarında ROS 2 düğümleri ve Micro XRCE-DDS üzerinden PX4 ile haberleşerek dalışta QR kodu tespit edip okuyoruz: QR okunursa dalış bitiş zamanı ve şifreli metinle paketi dalış bitiminden en geç 2 saniye içinde sunucuya gönderip Pull-Up yapıyoruz; okunmazsa veya bulunamazsa paket göndermeden alt emniyet irtifasında gecikmeden Pull-Up ile yukarı çıkıp hatalı paket cezasından kaçınıyor, rüzgâr ve açı düzeltmesiyle yeni geçiş değerlendiriyoruz. Güvenli çıkış sonrası otonom inişle görevi tamamlayıp 10 dakika içinde videoyu teslim ediyor; tüm süreci de Offline/Bench, SITL, HITL ve saha loglarıyla doğruluyoruz."*
