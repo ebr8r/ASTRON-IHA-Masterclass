@@ -304,3 +304,46 @@ $\rightarrow$ *Bağlantı: Tüm bu algılama, 100 m üzeri dalış-toparlanma ve
 ## 3. Konuşmada Kullanabileceğin Akıcı Özet Metin
 
 > *"Kamikaze görevinde sabit kanatlı İHA'mız önce kalkış pistine göreli en az 100 metre irtifaya çıkıyor; ek Lidar veya Radar sensörü kullanmadan, kilitlenme kamerasını dalışa uygun açıyla kullanarak ilerliyoruz. Yarışma sunucusundan gelen hedef konumuna göre dönüş yarıçapı ve rüzgârı hesaba katarak düz yaklaşma koridoruna giriyor, ardından 45 derecelik ve 3 metrelik koruma plakalarının görüşünü engellemeyecek, hızı ve bulanıklığı aşırı artırmayacak şekilde belirlediğimiz 25–35 derecelik mühendislik aralığındaki açıyla dalışa geçiyoruz. Görev bilgisayarında ROS 2 düğümleri ve Micro XRCE-DDS üzerinden PX4 ile haberleşerek dalışta QR kodu tespit edip okuyoruz: QR okunursa dalış bitiş zamanı ve şifreli metinle paketi dalış bitiminden en geç 2 saniye içinde sunucuya gönderip Pull-Up yapıyoruz; okunmazsa veya bulunamazsa paket göndermeden alt emniyet irtifasında gecikmeden Pull-Up ile yukarı çıkıp hatalı paket cezasından kaçınıyor, rüzgâr ve açı düzeltmesiyle yeni geçiş değerlendiriyoruz. Güvenli çıkış sonrası otonom inişle görevi tamamlayıp 10 dakika içinde videoyu teslim ediyor; tüm süreci de Offline/Bench, SITL, HITL ve saha loglarıyla doğruluyoruz."*
+# Sabit Kanatlı Kamikaze İHA — Teknik Mimari ve Görev Özeti
+
+Bu doküman, TEKNOFEST Savaşan İHA / Kamikaze görevleri kapsamında sabit kanatlı İHA platformunun uçuş fazlarını, otonomi ve kontrol mimarisini, görüntü işleme hattını, emniyet kurallarını ve kayıt/sunucu akışını özetler.
+
+---
+
+## 1. Uçuş Fazları (FSM)
+
+Görev akışı dört ana uçuş fazı üzerine kurgulanır:
+
+1. **TAKEOFF_CLIMB:** Kalkış ve en az **100 metre** emniyet irtifasına tırmanış.
+2. **APPROACH_TARGET:** Hedef konumuna göre dönüş yarıçapı ve rüzgar sapmasını hesaba katan koridor / dümdüz yaklaşma.
+3. **KAMIKAZE_DIVE:** 45°'lik ve 3 metrelik koruma plakalarının görüşünü engellemeyecek, aynı zamanda hız ve hareket bulanıklığını aşırı artırmayacak şekilde **25°–35°** mühendislik açısıyla dalış.
+4. **PULLUP_RECOVERY:** Dalış sonrası güvenli toparlanma ve çıkış (gerekirse yeniden irtifa kazanımı ve geçiş değerlendirmesi, ardından otonom iniş).
+
+---
+
+## 2. Donanım ve Yazılım Mimarisi
+
+* **NVIDIA Jetson (Görev Bilgisayarı):** ROS 2 düğümleriyle yüksek seviyeli otonomi kararlarını, görüntü işleme hattını ve veri paketleme/kaydetme akışını yönetir.
+* **Cube Orange (Uçuş Kontrolcüsü):** PX4 yazılımı üzerinde IMU (ivme ve dönüş hızı) verilerini işler ve PID kontrol döngüleriyle motor/kanatçık komutlarını üreterek uçağın fiziksel kararlılığını ve manevralarını sağlar.
+* **Kamera Tercihi:** Hareket bulanıklığını azaltmak ve Jetson işleme yükünü dengelemek için **720p @ 60 FPS** tek optik kamera yaklaşımı öne çıkar.
+
+---
+
+## 3. Görüntü İşleme ve QR Okuma Hattı
+
+* **YOLO Entegrasyonu:** Ağır derin öğrenme/ön işleme adımlarını yormadan, canlı video akışında QR kodunu doğrudan tespit edip koordinatlarına göre hedef bölgeyi kırpar.
+* **OpenCV ve PyZBar:**
+  * **OpenCV:** Görüntü işleme, boyutlandırma, renk uzayı dönüşümleri ve kırpılan bölgenin hazırlanması/netleştirilmesi için temel kütüphanedir.
+  * **PyZBar:** Kırpılmış ve hazırlanmış görüntü üzerindeki QR kodunu tarayıp metin verisini çözen kütüphanedir (OpenCV tek başına QR/barkod metni çözmez; PyZBar bağımsız bir kütüphanedir ve OpenCV ile birlikte kullanılır).
+
+---
+
+## 4. Sunucu İletişimi, Emniyet ve Kayıt/Yedekleme
+
+* **2 Saniye Kuralı:** QR okunduktan sonra dalış ve bitiş zamanı, şifreli metin ve ilgili veriler dalış bitiminden itibaren **en geç 2 saniye** içinde sunucuya iletilir (ROS 2 düğümleri, micro XRCE / MAVLink tabanlı yapı üzerinden aktarım).
+* **Okunamama / Hatalı Paket Emniyeti:** QR okunamazsa veya paket/hedef sağlanamazsa **hatalı paket cezası almamak için paket gönderilmez**; alt emniyet sınırı aşılmadan pull-up ile güvenli çıkış yapılır ve rüzgar/açı düzeltmeleriyle geçiş değerlendirilir.
+* **Log ve Kanıt Yedekleri:** Süreç boyunca offline bench, SITL, HITL ve saha testlerinden elde edilen veriler yedeklenir:
+  * **ROSBag** kayıtları (Jetson / ROS 2)
+  * **ULog** dosyaları (PX4)
+  * Zaman ve konum etiketli görsel/video ve telemetri yedekleri
+  * Görev tamamlama ve **10 dakika** içinde video teslim süreci
