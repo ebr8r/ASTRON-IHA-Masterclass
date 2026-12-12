@@ -1,0 +1,48 @@
+[
+  {
+    "hedef_no": 1,
+    "gorev_tipi": "KAMIKAZE_IHA",
+    "qr_sifre": "SAVASAN_IHA_QR_01",
+    "qr_okundu_mu": true,
+    "okuyucu": "zxingcpp",
+    "vurus_alani_icinde_mi": false,
+    "irtifa_sarti_saglandi_mi": true,
+    "kamikaze_gecerli_mi": false,
+    "dalis_bitis_zamani_utc": "2026-12-11T20:59:37.503808+00:00",
+    "kontrol_penceresi_utc": [
+      "2026-12-11T20:59:36.503808+00:00",
+      "2026-12-11T20:59:38.503808+00:00"
+    ],
+    "paket_gonderim_son_an_utc": "2026-12-11T20:59:39.503808+00:00",
+    "guven_skoru": 0.5288,
+    "bbox_xyxy": [
+      18,
+      4,
+      20,
+      6
+    ]
+  },
+  {
+    "hedef_no": 2,
+    "gorev_tipi": "KAMIKAZE_IHA",
+    "qr_sifre": null,
+    "qr_okundu_mu": false,
+    "okuyucu": "yok",
+    "vurus_alani_icinde_mi": false,
+    "irtifa_sarti_saglandi_mi": true,
+    "kamikaze_gecerli_mi": false,
+    "dalis_bitis_zamani_utc": "2026-12-11T20:59:37.503808+00:00",
+    "kontrol_penceresi_utc": [
+      "2026-12-11T20:59:36.503808+00:00",
+      "2026-12-11T20:59:38.503808+00:00"
+    ],
+    "paket_gonderim_son_an_utc": "2026-12-11T20:59:39.503808+00:00",
+    "guven_skoru": 0.3117,
+    "bbox_xyxy": [
+      4,
+      18,
+      6,
+      20
+    ]
+  }
+]

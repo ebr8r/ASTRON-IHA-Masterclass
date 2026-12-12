@@ -1,0 +1,4140 @@
+{
+  "video": "0",
+  "toplam_kare": 1186,
+  "qr_tespit_edilen_kare": 326,
+  "qr_var_mi": true,
+  "okunan_qr_icerikleri": {
+    "SAVASAN_IHA_QR_01": 10.57
+  },
+  "ortalama_fps": 27.1,
+  "tespitler": [
+    {
+      "kare": 7,
+      "saniye": 0.23,
+      "bbox_xyxy": [
+        188,
+        256,
+        359,
+        472
+      ],
+      "guven": 0.556,
+      "icerik": null
+    },
+    {
+      "kare": 8,
+      "saniye": 0.27,
+      "bbox_xyxy": [
+        194,
+        256,
+        358,
+        471
+      ],
+      "guven": 0.594,
+      "icerik": null
+    },
+    {
+      "kare": 9,
+      "saniye": 0.3,
+      "bbox_xyxy": [
+        195,
+        258,
+        358,
+        470
+      ],
+      "guven": 0.635,
+      "icerik": null
+    },
+    {
+      "kare": 96,
+      "saniye": 3.2,
+      "bbox_xyxy": [
+        439,
+        182,
+        587,
+        475
+      ],
+      "guven": 0.619,
+      "icerik": null
+    },
+    {
+      "kare": 100,
+      "saniye": 3.33,
+      "bbox_xyxy": [
+        432,
+        108,
+        625,
+        451
+      ],
+      "guven": 0.68,
+      "icerik": null
+    },
+    {
+      "kare": 101,
+      "saniye": 3.37,
+      "bbox_xyxy": [
+        438,
+        107,
+        626,
+        443
+      ],
+      "guven": 0.693,
+      "icerik": null
+    },
+    {
+      "kare": 103,
+      "saniye": 3.43,
+      "bbox_xyxy": [
+        450,
+        104,
+        633,
+        444
+      ],
+      "guven": 0.734,
+      "icerik": null
+    },
+    {
+      "kare": 104,
+      "saniye": 3.47,
+      "bbox_xyxy": [
+        454,
+        104,
+        634,
+        449
+      ],
+      "guven": 0.599,
+      "icerik": null
+    },
+    {
+      "kare": 105,
+      "saniye": 3.5,
+      "bbox_xyxy": [
+        463,
+        274,
+        637,
+        441
+      ],
+      "guven": 0.504,
+      "icerik": null
+    },
+    {
+      "kare": 304,
+      "saniye": 10.13,
+      "bbox_xyxy": [
+        479,
+        82,
+        637,
+        387
+      ],
+      "guven": 0.793,
+      "icerik": null
+    },
+    {
+      "kare": 305,
+      "saniye": 10.17,
+      "bbox_xyxy": [
+        481,
+        74,
+        638,
+        372
+      ],
+      "guven": 0.866,
+      "icerik": null
+    },
+    {
+      "kare": 306,
+      "saniye": 10.2,
+      "bbox_xyxy": [
+        480,
+        69,
+        638,
+        371
+      ],
+      "guven": 0.911,
+      "icerik": null
+    },
+    {
+      "kare": 307,
+      "saniye": 10.23,
+      "bbox_xyxy": [
+        480,
+        70,
+        638,
+        375
+      ],
+      "guven": 0.904,
+      "icerik": null
+    },
+    {
+      "kare": 308,
+      "saniye": 10.27,
+      "bbox_xyxy": [
+        480,
+        67,
+        638,
+        376
+      ],
+      "guven": 0.904,
+      "icerik": null
+    },
+    {
+      "kare": 309,
+      "saniye": 10.3,
+      "bbox_xyxy": [
+        480,
+        89,
+        638,
+        381
+      ],
+      "guven": 0.899,
+      "icerik": null
+    },
+    {
+      "kare": 310,
+      "saniye": 10.33,
+      "bbox_xyxy": [
+        482,
+        87,
+        639,
+        381
+      ],
+      "guven": 0.881,
+      "icerik": null
+    },
+    {
+      "kare": 311,
+      "saniye": 10.37,
+      "bbox_xyxy": [
+        480,
+        88,
+        638,
+        384
+      ],
+      "guven": 0.893,
+      "icerik": null
+    },
+    {
+      "kare": 312,
+      "saniye": 10.4,
+      "bbox_xyxy": [
+        480,
+        86,
+        639,
+        391
+      ],
+      "guven": 0.907,
+      "icerik": null
+    },
+    {
+      "kare": 313,
+      "saniye": 10.43,
+      "bbox_xyxy": [
+        475,
+        71,
+        639,
+        393
+      ],
+      "guven": 0.905,
+      "icerik": null
+    },
+    {
+      "kare": 314,
+      "saniye": 10.47,
+      "bbox_xyxy": [
+        470,
+        100,
+        639,
+        394
+      ],
+      "guven": 0.909,
+      "icerik": null
+    },
+    {
+      "kare": 315,
+      "saniye": 10.5,
+      "bbox_xyxy": [
+        446,
+        122,
+        634,
+        408
+      ],
+      "guven": 0.895,
+      "icerik": null
+    },
+    {
+      "kare": 316,
+      "saniye": 10.53,
+      "bbox_xyxy": [
+        440,
+        164,
+        638,
+        405
+      ],
+      "guven": 0.904,
+      "icerik": null
+    },
+    {
+      "kare": 317,
+      "saniye": 10.57,
+      "bbox_xyxy": [
+        407,
+        190,
+        640,
+        403
+      ],
+      "guven": 0.89,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 318,
+      "saniye": 10.6,
+      "bbox_xyxy": [
+        403,
+        175,
+        640,
+        404
+      ],
+      "guven": 0.889,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 319,
+      "saniye": 10.63,
+      "bbox_xyxy": [
+        397,
+        148,
+        640,
+        410
+      ],
+      "guven": 0.922,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 320,
+      "saniye": 10.67,
+      "bbox_xyxy": [
+        383,
+        104,
+        640,
+        405
+      ],
+      "guven": 0.885,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 321,
+      "saniye": 10.7,
+      "bbox_xyxy": [
+        367,
+        145,
+        640,
+        408
+      ],
+      "guven": 0.817,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 322,
+      "saniye": 10.73,
+      "bbox_xyxy": [
+        366,
+        152,
+        640,
+        404
+      ],
+      "guven": 0.862,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 323,
+      "saniye": 10.77,
+      "bbox_xyxy": [
+        365,
+        118,
+        640,
+        402
+      ],
+      "guven": 0.826,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 324,
+      "saniye": 10.8,
+      "bbox_xyxy": [
+        355,
+        116,
+        640,
+        400
+      ],
+      "guven": 0.824,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 325,
+      "saniye": 10.83,
+      "bbox_xyxy": [
+        336,
+        134,
+        625,
+        404
+      ],
+      "guven": 0.866,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 326,
+      "saniye": 10.87,
+      "bbox_xyxy": [
+        328,
+        118,
+        620,
+        399
+      ],
+      "guven": 0.892,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 327,
+      "saniye": 10.9,
+      "bbox_xyxy": [
+        331,
+        72,
+        608,
+        395
+      ],
+      "guven": 0.834,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 328,
+      "saniye": 10.93,
+      "bbox_xyxy": [
+        330,
+        70,
+        550,
+        389
+      ],
+      "guven": 0.879,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 329,
+      "saniye": 10.97,
+      "bbox_xyxy": [
+        319,
+        61,
+        546,
+        394
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 330,
+      "saniye": 11.0,
+      "bbox_xyxy": [
+        317,
+        58,
+        537,
+        393
+      ],
+      "guven": 0.939,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 331,
+      "saniye": 11.03,
+      "bbox_xyxy": [
+        294,
+        62,
+        507,
+        388
+      ],
+      "guven": 0.92,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 332,
+      "saniye": 11.07,
+      "bbox_xyxy": [
+        291,
+        73,
+        505,
+        390
+      ],
+      "guven": 0.935,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 333,
+      "saniye": 11.1,
+      "bbox_xyxy": [
+        291,
+        73,
+        501,
+        387
+      ],
+      "guven": 0.926,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 334,
+      "saniye": 11.13,
+      "bbox_xyxy": [
+        281,
+        65,
+        493,
+        391
+      ],
+      "guven": 0.916,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 335,
+      "saniye": 11.17,
+      "bbox_xyxy": [
+        280,
+        65,
+        478,
+        388
+      ],
+      "guven": 0.95,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 336,
+      "saniye": 11.2,
+      "bbox_xyxy": [
+        279,
+        152,
+        470,
+        385
+      ],
+      "guven": 0.956,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 337,
+      "saniye": 11.23,
+      "bbox_xyxy": [
+        279,
+        130,
+        471,
+        384
+      ],
+      "guven": 0.94,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 338,
+      "saniye": 11.27,
+      "bbox_xyxy": [
+        278,
+        50,
+        466,
+        378
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 339,
+      "saniye": 11.3,
+      "bbox_xyxy": [
+        279,
+        155,
+        466,
+        359
+      ],
+      "guven": 0.932,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 340,
+      "saniye": 11.33,
+      "bbox_xyxy": [
+        279,
+        160,
+        468,
+        353
+      ],
+      "guven": 0.959,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 341,
+      "saniye": 11.37,
+      "bbox_xyxy": [
+        279,
+        152,
+        468,
+        353
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 342,
+      "saniye": 11.4,
+      "bbox_xyxy": [
+        279,
+        130,
+        466,
+        349
+      ],
+      "guven": 0.958,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 343,
+      "saniye": 11.43,
+      "bbox_xyxy": [
+        280,
+        128,
+        468,
+        346
+      ],
+      "guven": 0.969,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 344,
+      "saniye": 11.47,
+      "bbox_xyxy": [
+        278,
+        106,
+        466,
+        347
+      ],
+      "guven": 0.935,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 345,
+      "saniye": 11.5,
+      "bbox_xyxy": [
+        274,
+        118,
+        465,
+        334
+      ],
+      "guven": 0.93,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 346,
+      "saniye": 11.53,
+      "bbox_xyxy": [
+        267,
+        98,
+        464,
+        321
+      ],
+      "guven": 0.932,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 347,
+      "saniye": 11.57,
+      "bbox_xyxy": [
+        270,
+        24,
+        462,
+        317
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 348,
+      "saniye": 11.6,
+      "bbox_xyxy": [
+        269,
+        115,
+        463,
+        314
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 349,
+      "saniye": 11.63,
+      "bbox_xyxy": [
+        267,
+        10,
+        462,
+        314
+      ],
+      "guven": 0.943,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 350,
+      "saniye": 11.67,
+      "bbox_xyxy": [
+        265,
+        2,
+        462,
+        313
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 351,
+      "saniye": 11.7,
+      "bbox_xyxy": [
+        267,
+        2,
+        461,
+        312
+      ],
+      "guven": 0.937,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 352,
+      "saniye": 11.73,
+      "bbox_xyxy": [
+        261,
+        0,
+        456,
+        312
+      ],
+      "guven": 0.951,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 353,
+      "saniye": 11.77,
+      "bbox_xyxy": [
+        259,
+        0,
+        452,
+        313
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 353,
+      "saniye": 11.77,
+      "bbox_xyxy": [
+        264,
+        319,
+        509,
+        465
+      ],
+      "guven": 0.589,
+      "icerik": null
+    },
+    {
+      "kare": 354,
+      "saniye": 11.8,
+      "bbox_xyxy": [
+        257,
+        0,
+        450,
+        312
+      ],
+      "guven": 0.938,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 354,
+      "saniye": 11.8,
+      "bbox_xyxy": [
+        270,
+        318,
+        494,
+        465
+      ],
+      "guven": 0.535,
+      "icerik": null
+    },
+    {
+      "kare": 355,
+      "saniye": 11.83,
+      "bbox_xyxy": [
+        256,
+        0,
+        451,
+        312
+      ],
+      "guven": 0.924,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 356,
+      "saniye": 11.87,
+      "bbox_xyxy": [
+        254,
+        0,
+        451,
+        311
+      ],
+      "guven": 0.913,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 356,
+      "saniye": 11.87,
+      "bbox_xyxy": [
+        276,
+        318,
+        492,
+        458
+      ],
+      "guven": 0.729,
+      "icerik": null
+    },
+    {
+      "kare": 357,
+      "saniye": 11.9,
+      "bbox_xyxy": [
+        254,
+        0,
+        451,
+        311
+      ],
+      "guven": 0.922,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 357,
+      "saniye": 11.9,
+      "bbox_xyxy": [
+        275,
+        318,
+        484,
+        456
+      ],
+      "guven": 0.616,
+      "icerik": null
+    },
+    {
+      "kare": 358,
+      "saniye": 11.93,
+      "bbox_xyxy": [
+        253,
+        0,
+        449,
+        309
+      ],
+      "guven": 0.906,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 358,
+      "saniye": 11.93,
+      "bbox_xyxy": [
+        275,
+        316,
+        487,
+        456
+      ],
+      "guven": 0.753,
+      "icerik": null
+    },
+    {
+      "kare": 359,
+      "saniye": 11.97,
+      "bbox_xyxy": [
+        252,
+        0,
+        450,
+        308
+      ],
+      "guven": 0.908,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 359,
+      "saniye": 11.97,
+      "bbox_xyxy": [
+        270,
+        289,
+        478,
+        457
+      ],
+      "guven": 0.724,
+      "icerik": null
+    },
+    {
+      "kare": 360,
+      "saniye": 12.0,
+      "bbox_xyxy": [
+        253,
+        0,
+        449,
+        309
+      ],
+      "guven": 0.922,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 360,
+      "saniye": 12.0,
+      "bbox_xyxy": [
+        268,
+        306,
+        479,
+        457
+      ],
+      "guven": 0.777,
+      "icerik": null
+    },
+    {
+      "kare": 361,
+      "saniye": 12.03,
+      "bbox_xyxy": [
+        252,
+        0,
+        446,
+        309
+      ],
+      "guven": 0.91,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 361,
+      "saniye": 12.03,
+      "bbox_xyxy": [
+        259,
+        307,
+        475,
+        460
+      ],
+      "guven": 0.78,
+      "icerik": null
+    },
+    {
+      "kare": 362,
+      "saniye": 12.07,
+      "bbox_xyxy": [
+        253,
+        0,
+        445,
+        309
+      ],
+      "guven": 0.907,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 362,
+      "saniye": 12.07,
+      "bbox_xyxy": [
+        261,
+        297,
+        476,
+        460
+      ],
+      "guven": 0.774,
+      "icerik": null
+    },
+    {
+      "kare": 363,
+      "saniye": 12.1,
+      "bbox_xyxy": [
+        253,
+        0,
+        444,
+        309
+      ],
+      "guven": 0.911,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 363,
+      "saniye": 12.1,
+      "bbox_xyxy": [
+        267,
+        306,
+        480,
+        458
+      ],
+      "guven": 0.784,
+      "icerik": null
+    },
+    {
+      "kare": 364,
+      "saniye": 12.13,
+      "bbox_xyxy": [
+        251,
+        0,
+        448,
+        310
+      ],
+      "guven": 0.911,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 364,
+      "saniye": 12.13,
+      "bbox_xyxy": [
+        274,
+        317,
+        480,
+        457
+      ],
+      "guven": 0.734,
+      "icerik": null
+    },
+    {
+      "kare": 365,
+      "saniye": 12.17,
+      "bbox_xyxy": [
+        251,
+        0,
+        445,
+        310
+      ],
+      "guven": 0.908,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 365,
+      "saniye": 12.17,
+      "bbox_xyxy": [
+        275,
+        319,
+        481,
+        456
+      ],
+      "guven": 0.773,
+      "icerik": null
+    },
+    {
+      "kare": 366,
+      "saniye": 12.2,
+      "bbox_xyxy": [
+        240,
+        0,
+        426,
+        316
+      ],
+      "guven": 0.926,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 366,
+      "saniye": 12.2,
+      "bbox_xyxy": [
+        250,
+        319,
+        469,
+        463
+      ],
+      "guven": 0.528,
+      "icerik": null
+    },
+    {
+      "kare": 367,
+      "saniye": 12.23,
+      "bbox_xyxy": [
+        239,
+        0,
+        425,
+        317
+      ],
+      "guven": 0.928,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 367,
+      "saniye": 12.23,
+      "bbox_xyxy": [
+        249,
+        318,
+        468,
+        463
+      ],
+      "guven": 0.575,
+      "icerik": null
+    },
+    {
+      "kare": 368,
+      "saniye": 12.27,
+      "bbox_xyxy": [
+        238,
+        0,
+        425,
+        318
+      ],
+      "guven": 0.928,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 368,
+      "saniye": 12.27,
+      "bbox_xyxy": [
+        248,
+        304,
+        467,
+        466
+      ],
+      "guven": 0.557,
+      "icerik": null
+    },
+    {
+      "kare": 369,
+      "saniye": 12.3,
+      "bbox_xyxy": [
+        236,
+        0,
+        426,
+        320
+      ],
+      "guven": 0.93,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 370,
+      "saniye": 12.33,
+      "bbox_xyxy": [
+        237,
+        0,
+        426,
+        326
+      ],
+      "guven": 0.907,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 371,
+      "saniye": 12.37,
+      "bbox_xyxy": [
+        238,
+        0,
+        426,
+        332
+      ],
+      "guven": 0.924,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 372,
+      "saniye": 12.4,
+      "bbox_xyxy": [
+        235,
+        0,
+        426,
+        341
+      ],
+      "guven": 0.929,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 372,
+      "saniye": 12.4,
+      "bbox_xyxy": [
+        249,
+        322,
+        471,
+        473
+      ],
+      "guven": 0.544,
+      "icerik": null
+    },
+    {
+      "kare": 373,
+      "saniye": 12.43,
+      "bbox_xyxy": [
+        237,
+        0,
+        427,
+        347
+      ],
+      "guven": 0.942,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 374,
+      "saniye": 12.47,
+      "bbox_xyxy": [
+        237,
+        0,
+        426,
+        352
+      ],
+      "guven": 0.904,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 375,
+      "saniye": 12.5,
+      "bbox_xyxy": [
+        240,
+        35,
+        426,
+        351
+      ],
+      "guven": 0.918,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 376,
+      "saniye": 12.53,
+      "bbox_xyxy": [
+        237,
+        30,
+        419,
+        352
+      ],
+      "guven": 0.908,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 376,
+      "saniye": 12.53,
+      "bbox_xyxy": [
+        246,
+        329,
+        471,
+        480
+      ],
+      "guven": 0.601,
+      "icerik": null
+    },
+    {
+      "kare": 377,
+      "saniye": 12.57,
+      "bbox_xyxy": [
+        234,
+        37,
+        412,
+        352
+      ],
+      "guven": 0.925,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 378,
+      "saniye": 12.6,
+      "bbox_xyxy": [
+        229,
+        29,
+        411,
+        352
+      ],
+      "guven": 0.927,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 379,
+      "saniye": 12.63,
+      "bbox_xyxy": [
+        218,
+        30,
+        408,
+        356
+      ],
+      "guven": 0.904,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 380,
+      "saniye": 12.67,
+      "bbox_xyxy": [
+        218,
+        30,
+        405,
+        358
+      ],
+      "guven": 0.909,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 381,
+      "saniye": 12.7,
+      "bbox_xyxy": [
+        214,
+        29,
+        406,
+        359
+      ],
+      "guven": 0.917,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 382,
+      "saniye": 12.73,
+      "bbox_xyxy": [
+        213,
+        30,
+        407,
+        364
+      ],
+      "guven": 0.892,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 383,
+      "saniye": 12.77,
+      "bbox_xyxy": [
+        207,
+        25,
+        403,
+        379
+      ],
+      "guven": 0.885,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 384,
+      "saniye": 12.8,
+      "bbox_xyxy": [
+        207,
+        25,
+        401,
+        381
+      ],
+      "guven": 0.886,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 385,
+      "saniye": 12.83,
+      "bbox_xyxy": [
+        206,
+        25,
+        402,
+        382
+      ],
+      "guven": 0.899,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 386,
+      "saniye": 12.87,
+      "bbox_xyxy": [
+        206,
+        26,
+        400,
+        382
+      ],
+      "guven": 0.897,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 387,
+      "saniye": 12.9,
+      "bbox_xyxy": [
+        206,
+        26,
+        400,
+        382
+      ],
+      "guven": 0.888,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 388,
+      "saniye": 12.93,
+      "bbox_xyxy": [
+        205,
+        26,
+        401,
+        382
+      ],
+      "guven": 0.885,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 389,
+      "saniye": 12.97,
+      "bbox_xyxy": [
+        206,
+        25,
+        403,
+        383
+      ],
+      "guven": 0.877,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 390,
+      "saniye": 13.0,
+      "bbox_xyxy": [
+        207,
+        25,
+        404,
+        383
+      ],
+      "guven": 0.874,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 391,
+      "saniye": 13.03,
+      "bbox_xyxy": [
+        206,
+        26,
+        406,
+        384
+      ],
+      "guven": 0.858,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 392,
+      "saniye": 13.07,
+      "bbox_xyxy": [
+        207,
+        27,
+        404,
+        385
+      ],
+      "guven": 0.857,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 393,
+      "saniye": 13.1,
+      "bbox_xyxy": [
+        207,
+        28,
+        401,
+        385
+      ],
+      "guven": 0.853,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 394,
+      "saniye": 13.13,
+      "bbox_xyxy": [
+        208,
+        28,
+        404,
+        388
+      ],
+      "guven": 0.867,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 395,
+      "saniye": 13.17,
+      "bbox_xyxy": [
+        208,
+        28,
+        404,
+        388
+      ],
+      "guven": 0.867,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 396,
+      "saniye": 13.2,
+      "bbox_xyxy": [
+        208,
+        29,
+        402,
+        390
+      ],
+      "guven": 0.868,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 397,
+      "saniye": 13.23,
+      "bbox_xyxy": [
+        232,
+        76,
+        405,
+        384
+      ],
+      "guven": 0.854,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 398,
+      "saniye": 13.27,
+      "bbox_xyxy": [
+        216,
+        38,
+        408,
+        393
+      ],
+      "guven": 0.862,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 399,
+      "saniye": 13.3,
+      "bbox_xyxy": [
+        232,
+        69,
+        412,
+        386
+      ],
+      "guven": 0.869,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 400,
+      "saniye": 13.33,
+      "bbox_xyxy": [
+        235,
+        70,
+        414,
+        387
+      ],
+      "guven": 0.887,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 401,
+      "saniye": 13.37,
+      "bbox_xyxy": [
+        237,
+        68,
+        422,
+        388
+      ],
+      "guven": 0.869,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 402,
+      "saniye": 13.4,
+      "bbox_xyxy": [
+        236,
+        39,
+        425,
+        393
+      ],
+      "guven": 0.804,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 403,
+      "saniye": 13.43,
+      "bbox_xyxy": [
+        241,
+        43,
+        425,
+        393
+      ],
+      "guven": 0.902,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 404,
+      "saniye": 13.47,
+      "bbox_xyxy": [
+        245,
+        44,
+        427,
+        393
+      ],
+      "guven": 0.875,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 405,
+      "saniye": 13.5,
+      "bbox_xyxy": [
+        245,
+        44,
+        427,
+        393
+      ],
+      "guven": 0.875,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 406,
+      "saniye": 13.53,
+      "bbox_xyxy": [
+        255,
+        72,
+        440,
+        389
+      ],
+      "guven": 0.881,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 407,
+      "saniye": 13.57,
+      "bbox_xyxy": [
+        270,
+        70,
+        446,
+        390
+      ],
+      "guven": 0.846,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 408,
+      "saniye": 13.6,
+      "bbox_xyxy": [
+        276,
+        71,
+        448,
+        388
+      ],
+      "guven": 0.84,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 409,
+      "saniye": 13.63,
+      "bbox_xyxy": [
+        279,
+        69,
+        462,
+        392
+      ],
+      "guven": 0.904,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 410,
+      "saniye": 13.67,
+      "bbox_xyxy": [
+        282,
+        68,
+        465,
+        392
+      ],
+      "guven": 0.862,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 411,
+      "saniye": 13.7,
+      "bbox_xyxy": [
+        281,
+        66,
+        465,
+        394
+      ],
+      "guven": 0.896,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 412,
+      "saniye": 13.73,
+      "bbox_xyxy": [
+        283,
+        67,
+        466,
+        395
+      ],
+      "guven": 0.904,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 413,
+      "saniye": 13.77,
+      "bbox_xyxy": [
+        286,
+        67,
+        477,
+        399
+      ],
+      "guven": 0.905,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 414,
+      "saniye": 13.8,
+      "bbox_xyxy": [
+        294,
+        72,
+        483,
+        393
+      ],
+      "guven": 0.933,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 415,
+      "saniye": 13.83,
+      "bbox_xyxy": [
+        315,
+        73,
+        486,
+        393
+      ],
+      "guven": 0.907,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 416,
+      "saniye": 13.87,
+      "bbox_xyxy": [
+        316,
+        69,
+        493,
+        393
+      ],
+      "guven": 0.919,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 417,
+      "saniye": 13.9,
+      "bbox_xyxy": [
+        317,
+        66,
+        501,
+        397
+      ],
+      "guven": 0.961,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 418,
+      "saniye": 13.93,
+      "bbox_xyxy": [
+        317,
+        66,
+        501,
+        397
+      ],
+      "guven": 0.961,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 419,
+      "saniye": 13.97,
+      "bbox_xyxy": [
+        318,
+        66,
+        501,
+        396
+      ],
+      "guven": 0.961,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 420,
+      "saniye": 14.0,
+      "bbox_xyxy": [
+        319,
+        66,
+        504,
+        397
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 421,
+      "saniye": 14.03,
+      "bbox_xyxy": [
+        320,
+        65,
+        505,
+        396
+      ],
+      "guven": 0.943,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 422,
+      "saniye": 14.07,
+      "bbox_xyxy": [
+        320,
+        64,
+        506,
+        396
+      ],
+      "guven": 0.94,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 423,
+      "saniye": 14.1,
+      "bbox_xyxy": [
+        320,
+        65,
+        505,
+        398
+      ],
+      "guven": 0.938,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 424,
+      "saniye": 14.13,
+      "bbox_xyxy": [
+        320,
+        65,
+        508,
+        398
+      ],
+      "guven": 0.931,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 425,
+      "saniye": 14.17,
+      "bbox_xyxy": [
+        321,
+        65,
+        511,
+        398
+      ],
+      "guven": 0.927,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 426,
+      "saniye": 14.2,
+      "bbox_xyxy": [
+        322,
+        64,
+        513,
+        397
+      ],
+      "guven": 0.898,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 427,
+      "saniye": 14.23,
+      "bbox_xyxy": [
+        330,
+        74,
+        524,
+        391
+      ],
+      "guven": 0.937,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 428,
+      "saniye": 14.27,
+      "bbox_xyxy": [
+        331,
+        73,
+        528,
+        391
+      ],
+      "guven": 0.938,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 429,
+      "saniye": 14.3,
+      "bbox_xyxy": [
+        334,
+        71,
+        526,
+        390
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 430,
+      "saniye": 14.33,
+      "bbox_xyxy": [
+        334,
+        71,
+        526,
+        390
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 431,
+      "saniye": 14.37,
+      "bbox_xyxy": [
+        335,
+        70,
+        526,
+        389
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 432,
+      "saniye": 14.4,
+      "bbox_xyxy": [
+        334,
+        71,
+        526,
+        389
+      ],
+      "guven": 0.941,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 433,
+      "saniye": 14.43,
+      "bbox_xyxy": [
+        332,
+        70,
+        528,
+        390
+      ],
+      "guven": 0.944,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 434,
+      "saniye": 14.47,
+      "bbox_xyxy": [
+        331,
+        72,
+        528,
+        390
+      ],
+      "guven": 0.941,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 435,
+      "saniye": 14.5,
+      "bbox_xyxy": [
+        331,
+        72,
+        528,
+        390
+      ],
+      "guven": 0.939,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 436,
+      "saniye": 14.53,
+      "bbox_xyxy": [
+        331,
+        73,
+        528,
+        390
+      ],
+      "guven": 0.939,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 437,
+      "saniye": 14.57,
+      "bbox_xyxy": [
+        331,
+        73,
+        528,
+        390
+      ],
+      "guven": 0.935,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 438,
+      "saniye": 14.6,
+      "bbox_xyxy": [
+        331,
+        72,
+        529,
+        390
+      ],
+      "guven": 0.93,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 439,
+      "saniye": 14.63,
+      "bbox_xyxy": [
+        332,
+        70,
+        528,
+        389
+      ],
+      "guven": 0.933,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 440,
+      "saniye": 14.67,
+      "bbox_xyxy": [
+        334,
+        68,
+        530,
+        389
+      ],
+      "guven": 0.938,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 441,
+      "saniye": 14.7,
+      "bbox_xyxy": [
+        336,
+        68,
+        528,
+        389
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 442,
+      "saniye": 14.73,
+      "bbox_xyxy": [
+        339,
+        68,
+        532,
+        390
+      ],
+      "guven": 0.948,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 443,
+      "saniye": 14.77,
+      "bbox_xyxy": [
+        339,
+        68,
+        532,
+        390
+      ],
+      "guven": 0.948,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 444,
+      "saniye": 14.8,
+      "bbox_xyxy": [
+        344,
+        65,
+        536,
+        390
+      ],
+      "guven": 0.961,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 445,
+      "saniye": 14.83,
+      "bbox_xyxy": [
+        352,
+        64,
+        542,
+        390
+      ],
+      "guven": 0.96,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 446,
+      "saniye": 14.87,
+      "bbox_xyxy": [
+        356,
+        64,
+        542,
+        390
+      ],
+      "guven": 0.963,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 447,
+      "saniye": 14.9,
+      "bbox_xyxy": [
+        358,
+        64,
+        544,
+        390
+      ],
+      "guven": 0.965,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 448,
+      "saniye": 14.93,
+      "bbox_xyxy": [
+        358,
+        64,
+        545,
+        389
+      ],
+      "guven": 0.968,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 449,
+      "saniye": 14.97,
+      "bbox_xyxy": [
+        358,
+        64,
+        546,
+        389
+      ],
+      "guven": 0.969,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 450,
+      "saniye": 15.0,
+      "bbox_xyxy": [
+        358,
+        64,
+        545,
+        388
+      ],
+      "guven": 0.965,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 451,
+      "saniye": 15.03,
+      "bbox_xyxy": [
+        359,
+        64,
+        545,
+        388
+      ],
+      "guven": 0.967,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 452,
+      "saniye": 15.07,
+      "bbox_xyxy": [
+        359,
+        64,
+        545,
+        389
+      ],
+      "guven": 0.968,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 453,
+      "saniye": 15.1,
+      "bbox_xyxy": [
+        359,
+        63,
+        545,
+        389
+      ],
+      "guven": 0.969,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 454,
+      "saniye": 15.13,
+      "bbox_xyxy": [
+        359,
+        63,
+        545,
+        389
+      ],
+      "guven": 0.969,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 455,
+      "saniye": 15.17,
+      "bbox_xyxy": [
+        359,
+        63,
+        546,
+        390
+      ],
+      "guven": 0.969,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 456,
+      "saniye": 15.2,
+      "bbox_xyxy": [
+        359,
+        63,
+        546,
+        390
+      ],
+      "guven": 0.969,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 457,
+      "saniye": 15.23,
+      "bbox_xyxy": [
+        359,
+        63,
+        546,
+        390
+      ],
+      "guven": 0.967,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 458,
+      "saniye": 15.27,
+      "bbox_xyxy": [
+        359,
+        63,
+        546,
+        389
+      ],
+      "guven": 0.966,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 459,
+      "saniye": 15.3,
+      "bbox_xyxy": [
+        359,
+        63,
+        546,
+        389
+      ],
+      "guven": 0.968,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 460,
+      "saniye": 15.33,
+      "bbox_xyxy": [
+        359,
+        63,
+        546,
+        389
+      ],
+      "guven": 0.966,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 461,
+      "saniye": 15.37,
+      "bbox_xyxy": [
+        359,
+        63,
+        545,
+        390
+      ],
+      "guven": 0.967,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 462,
+      "saniye": 15.4,
+      "bbox_xyxy": [
+        358,
+        63,
+        545,
+        389
+      ],
+      "guven": 0.968,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 463,
+      "saniye": 15.43,
+      "bbox_xyxy": [
+        358,
+        65,
+        543,
+        388
+      ],
+      "guven": 0.963,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 464,
+      "saniye": 15.47,
+      "bbox_xyxy": [
+        358,
+        65,
+        542,
+        388
+      ],
+      "guven": 0.959,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 465,
+      "saniye": 15.5,
+      "bbox_xyxy": [
+        357,
+        65,
+        542,
+        388
+      ],
+      "guven": 0.959,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 466,
+      "saniye": 15.53,
+      "bbox_xyxy": [
+        358,
+        65,
+        541,
+        387
+      ],
+      "guven": 0.957,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 467,
+      "saniye": 15.57,
+      "bbox_xyxy": [
+        358,
+        65,
+        542,
+        388
+      ],
+      "guven": 0.958,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 467,
+      "saniye": 15.57,
+      "bbox_xyxy": [
+        122,
+        121,
+        343,
+        401
+      ],
+      "guven": 0.616,
+      "icerik": null
+    },
+    {
+      "kare": 468,
+      "saniye": 15.6,
+      "bbox_xyxy": [
+        358,
+        65,
+        542,
+        389
+      ],
+      "guven": 0.96,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 469,
+      "saniye": 15.63,
+      "bbox_xyxy": [
+        358,
+        65,
+        543,
+        389
+      ],
+      "guven": 0.96,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 470,
+      "saniye": 15.67,
+      "bbox_xyxy": [
+        358,
+        65,
+        542,
+        389
+      ],
+      "guven": 0.961,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 471,
+      "saniye": 15.7,
+      "bbox_xyxy": [
+        358,
+        64,
+        543,
+        389
+      ],
+      "guven": 0.962,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 472,
+      "saniye": 15.73,
+      "bbox_xyxy": [
+        358,
+        64,
+        544,
+        389
+      ],
+      "guven": 0.967,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 473,
+      "saniye": 15.77,
+      "bbox_xyxy": [
+        359,
+        63,
+        545,
+        389
+      ],
+      "guven": 0.971,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 474,
+      "saniye": 15.8,
+      "bbox_xyxy": [
+        360,
+        64,
+        547,
+        391
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 475,
+      "saniye": 15.83,
+      "bbox_xyxy": [
+        360,
+        64,
+        548,
+        390
+      ],
+      "guven": 0.96,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 476,
+      "saniye": 15.87,
+      "bbox_xyxy": [
+        361,
+        63,
+        549,
+        389
+      ],
+      "guven": 0.951,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 477,
+      "saniye": 15.9,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        389
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 478,
+      "saniye": 15.93,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        389
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 479,
+      "saniye": 15.97,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        388
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 480,
+      "saniye": 16.0,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        388
+      ],
+      "guven": 0.948,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 481,
+      "saniye": 16.03,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        388
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 482,
+      "saniye": 16.07,
+      "bbox_xyxy": [
+        360,
+        64,
+        548,
+        387
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 483,
+      "saniye": 16.1,
+      "bbox_xyxy": [
+        360,
+        64,
+        548,
+        387
+      ],
+      "guven": 0.947,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 484,
+      "saniye": 16.13,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        386
+      ],
+      "guven": 0.95,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 485,
+      "saniye": 16.17,
+      "bbox_xyxy": [
+        361,
+        64,
+        547,
+        385
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 486,
+      "saniye": 16.2,
+      "bbox_xyxy": [
+        361,
+        64,
+        548,
+        385
+      ],
+      "guven": 0.957,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 487,
+      "saniye": 16.23,
+      "bbox_xyxy": [
+        360,
+        63,
+        547,
+        385
+      ],
+      "guven": 0.963,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 488,
+      "saniye": 16.27,
+      "bbox_xyxy": [
+        360,
+        63,
+        547,
+        387
+      ],
+      "guven": 0.965,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 489,
+      "saniye": 16.3,
+      "bbox_xyxy": [
+        360,
+        63,
+        546,
+        386
+      ],
+      "guven": 0.97,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 490,
+      "saniye": 16.33,
+      "bbox_xyxy": [
+        359,
+        63,
+        545,
+        385
+      ],
+      "guven": 0.967,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 491,
+      "saniye": 16.37,
+      "bbox_xyxy": [
+        359,
+        63,
+        545,
+        385
+      ],
+      "guven": 0.967,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 492,
+      "saniye": 16.4,
+      "bbox_xyxy": [
+        359,
+        63,
+        544,
+        385
+      ],
+      "guven": 0.967,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 493,
+      "saniye": 16.43,
+      "bbox_xyxy": [
+        359,
+        64,
+        544,
+        384
+      ],
+      "guven": 0.963,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 494,
+      "saniye": 16.47,
+      "bbox_xyxy": [
+        359,
+        64,
+        543,
+        384
+      ],
+      "guven": 0.962,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 495,
+      "saniye": 16.5,
+      "bbox_xyxy": [
+        359,
+        64,
+        543,
+        384
+      ],
+      "guven": 0.958,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 496,
+      "saniye": 16.53,
+      "bbox_xyxy": [
+        358,
+        64,
+        543,
+        384
+      ],
+      "guven": 0.96,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 497,
+      "saniye": 16.57,
+      "bbox_xyxy": [
+        358,
+        64,
+        542,
+        385
+      ],
+      "guven": 0.962,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 498,
+      "saniye": 16.6,
+      "bbox_xyxy": [
+        357,
+        64,
+        541,
+        385
+      ],
+      "guven": 0.957,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 499,
+      "saniye": 16.63,
+      "bbox_xyxy": [
+        357,
+        64,
+        537,
+        384
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 500,
+      "saniye": 16.67,
+      "bbox_xyxy": [
+        356,
+        64,
+        537,
+        384
+      ],
+      "guven": 0.947,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 501,
+      "saniye": 16.7,
+      "bbox_xyxy": [
+        356,
+        64,
+        537,
+        384
+      ],
+      "guven": 0.95,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 502,
+      "saniye": 16.73,
+      "bbox_xyxy": [
+        356,
+        65,
+        536,
+        385
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 503,
+      "saniye": 16.77,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        385
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 504,
+      "saniye": 16.8,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        385
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 505,
+      "saniye": 16.83,
+      "bbox_xyxy": [
+        357,
+        65,
+        535,
+        385
+      ],
+      "guven": 0.948,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 506,
+      "saniye": 16.87,
+      "bbox_xyxy": [
+        357,
+        65,
+        535,
+        385
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 507,
+      "saniye": 16.9,
+      "bbox_xyxy": [
+        357,
+        65,
+        534,
+        384
+      ],
+      "guven": 0.947,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 508,
+      "saniye": 16.93,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.95,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 509,
+      "saniye": 16.97,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 510,
+      "saniye": 17.0,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 511,
+      "saniye": 17.03,
+      "bbox_xyxy": [
+        357,
+        65,
+        535,
+        384
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 512,
+      "saniye": 17.07,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 513,
+      "saniye": 17.1,
+      "bbox_xyxy": [
+        357,
+        65,
+        535,
+        384
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 514,
+      "saniye": 17.13,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.951,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 515,
+      "saniye": 17.17,
+      "bbox_xyxy": [
+        357,
+        65,
+        537,
+        385
+      ],
+      "guven": 0.951,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 516,
+      "saniye": 17.2,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 517,
+      "saniye": 17.23,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 518,
+      "saniye": 17.27,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.951,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 519,
+      "saniye": 17.3,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.95,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 520,
+      "saniye": 17.33,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 521,
+      "saniye": 17.37,
+      "bbox_xyxy": [
+        357,
+        65,
+        535,
+        383
+      ],
+      "guven": 0.95,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 522,
+      "saniye": 17.4,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        383
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 523,
+      "saniye": 17.43,
+      "bbox_xyxy": [
+        357,
+        65,
+        537,
+        382
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 524,
+      "saniye": 17.47,
+      "bbox_xyxy": [
+        357,
+        65,
+        538,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 525,
+      "saniye": 17.5,
+      "bbox_xyxy": [
+        357,
+        65,
+        537,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 526,
+      "saniye": 17.53,
+      "bbox_xyxy": [
+        358,
+        65,
+        537,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 527,
+      "saniye": 17.57,
+      "bbox_xyxy": [
+        357,
+        65,
+        537,
+        382
+      ],
+      "guven": 0.957,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 528,
+      "saniye": 17.6,
+      "bbox_xyxy": [
+        357,
+        64,
+        538,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 529,
+      "saniye": 17.63,
+      "bbox_xyxy": [
+        357,
+        64,
+        538,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 530,
+      "saniye": 17.67,
+      "bbox_xyxy": [
+        357,
+        64,
+        539,
+        382
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 531,
+      "saniye": 17.7,
+      "bbox_xyxy": [
+        358,
+        64,
+        539,
+        382
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 532,
+      "saniye": 17.73,
+      "bbox_xyxy": [
+        358,
+        64,
+        539,
+        382
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 533,
+      "saniye": 17.77,
+      "bbox_xyxy": [
+        358,
+        64,
+        538,
+        382
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 534,
+      "saniye": 17.8,
+      "bbox_xyxy": [
+        357,
+        65,
+        538,
+        383
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 535,
+      "saniye": 17.83,
+      "bbox_xyxy": [
+        357,
+        65,
+        538,
+        383
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 536,
+      "saniye": 17.87,
+      "bbox_xyxy": [
+        357,
+        65,
+        537,
+        384
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 537,
+      "saniye": 17.9,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 538,
+      "saniye": 17.93,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 539,
+      "saniye": 17.97,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        384
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 540,
+      "saniye": 18.0,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        383
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 541,
+      "saniye": 18.03,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        383
+      ],
+      "guven": 0.957,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 542,
+      "saniye": 18.07,
+      "bbox_xyxy": [
+        357,
+        65,
+        536,
+        383
+      ],
+      "guven": 0.957,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 543,
+      "saniye": 18.1,
+      "bbox_xyxy": [
+        357,
+        65,
+        537,
+        383
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 544,
+      "saniye": 18.13,
+      "bbox_xyxy": [
+        357,
+        64,
+        538,
+        382
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 545,
+      "saniye": 18.17,
+      "bbox_xyxy": [
+        358,
+        64,
+        539,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 546,
+      "saniye": 18.2,
+      "bbox_xyxy": [
+        358,
+        64,
+        540,
+        382
+      ],
+      "guven": 0.958,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 547,
+      "saniye": 18.23,
+      "bbox_xyxy": [
+        358,
+        64,
+        542,
+        382
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 548,
+      "saniye": 18.27,
+      "bbox_xyxy": [
+        359,
+        63,
+        544,
+        381
+      ],
+      "guven": 0.958,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 549,
+      "saniye": 18.3,
+      "bbox_xyxy": [
+        360,
+        63,
+        544,
+        381
+      ],
+      "guven": 0.957,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 550,
+      "saniye": 18.33,
+      "bbox_xyxy": [
+        360,
+        63,
+        545,
+        381
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 551,
+      "saniye": 18.37,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 552,
+      "saniye": 18.4,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.947,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 553,
+      "saniye": 18.43,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.948,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 554,
+      "saniye": 18.47,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 555,
+      "saniye": 18.5,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 556,
+      "saniye": 18.53,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        381
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 557,
+      "saniye": 18.57,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        381
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 558,
+      "saniye": 18.6,
+      "bbox_xyxy": [
+        359,
+        64,
+        545,
+        381
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 559,
+      "saniye": 18.63,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        381
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 560,
+      "saniye": 18.67,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 561,
+      "saniye": 18.7,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.959,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 562,
+      "saniye": 18.73,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 563,
+      "saniye": 18.77,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 564,
+      "saniye": 18.8,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 565,
+      "saniye": 18.83,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.951,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 566,
+      "saniye": 18.87,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 567,
+      "saniye": 18.9,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 568,
+      "saniye": 18.93,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 569,
+      "saniye": 18.97,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 570,
+      "saniye": 19.0,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        381
+      ],
+      "guven": 0.954,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 571,
+      "saniye": 19.03,
+      "bbox_xyxy": [
+        360,
+        64,
+        544,
+        381
+      ],
+      "guven": 0.953,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 572,
+      "saniye": 19.07,
+      "bbox_xyxy": [
+        360,
+        64,
+        544,
+        381
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 573,
+      "saniye": 19.1,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        380
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 574,
+      "saniye": 19.13,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        380
+      ],
+      "guven": 0.96,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 575,
+      "saniye": 19.17,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        380
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 576,
+      "saniye": 19.2,
+      "bbox_xyxy": [
+        361,
+        64,
+        546,
+        380
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 577,
+      "saniye": 19.23,
+      "bbox_xyxy": [
+        361,
+        64,
+        547,
+        380
+      ],
+      "guven": 0.947,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 578,
+      "saniye": 19.27,
+      "bbox_xyxy": [
+        361,
+        64,
+        547,
+        380
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 579,
+      "saniye": 19.3,
+      "bbox_xyxy": [
+        361,
+        64,
+        547,
+        380
+      ],
+      "guven": 0.95,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 580,
+      "saniye": 19.33,
+      "bbox_xyxy": [
+        361,
+        63,
+        548,
+        380
+      ],
+      "guven": 0.956,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 581,
+      "saniye": 19.37,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        378
+      ],
+      "guven": 0.956,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 582,
+      "saniye": 19.4,
+      "bbox_xyxy": [
+        361,
+        64,
+        550,
+        376
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 583,
+      "saniye": 19.43,
+      "bbox_xyxy": [
+        361,
+        64,
+        550,
+        375
+      ],
+      "guven": 0.931,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 584,
+      "saniye": 19.47,
+      "bbox_xyxy": [
+        361,
+        64,
+        553,
+        377
+      ],
+      "guven": 0.934,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 585,
+      "saniye": 19.5,
+      "bbox_xyxy": [
+        361,
+        64,
+        553,
+        375
+      ],
+      "guven": 0.945,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 586,
+      "saniye": 19.53,
+      "bbox_xyxy": [
+        362,
+        64,
+        553,
+        375
+      ],
+      "guven": 0.948,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 587,
+      "saniye": 19.57,
+      "bbox_xyxy": [
+        362,
+        64,
+        553,
+        377
+      ],
+      "guven": 0.944,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 588,
+      "saniye": 19.6,
+      "bbox_xyxy": [
+        362,
+        64,
+        554,
+        381
+      ],
+      "guven": 0.943,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 589,
+      "saniye": 19.63,
+      "bbox_xyxy": [
+        361,
+        64,
+        551,
+        382
+      ],
+      "guven": 0.941,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 590,
+      "saniye": 19.67,
+      "bbox_xyxy": [
+        361,
+        64,
+        550,
+        381
+      ],
+      "guven": 0.939,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 591,
+      "saniye": 19.7,
+      "bbox_xyxy": [
+        361,
+        64,
+        549,
+        380
+      ],
+      "guven": 0.934,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 592,
+      "saniye": 19.73,
+      "bbox_xyxy": [
+        361,
+        64,
+        548,
+        381
+      ],
+      "guven": 0.942,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 593,
+      "saniye": 19.77,
+      "bbox_xyxy": [
+        362,
+        64,
+        549,
+        382
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 594,
+      "saniye": 19.8,
+      "bbox_xyxy": [
+        361,
+        64,
+        547,
+        382
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 595,
+      "saniye": 19.83,
+      "bbox_xyxy": [
+        360,
+        64,
+        545,
+        382
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 596,
+      "saniye": 19.87,
+      "bbox_xyxy": [
+        360,
+        64,
+        544,
+        381
+      ],
+      "guven": 0.952,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 597,
+      "saniye": 19.9,
+      "bbox_xyxy": [
+        359,
+        64,
+        544,
+        382
+      ],
+      "guven": 0.955,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 598,
+      "saniye": 19.93,
+      "bbox_xyxy": [
+        340,
+        69,
+        535,
+        388
+      ],
+      "guven": 0.932,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 599,
+      "saniye": 19.97,
+      "bbox_xyxy": [
+        338,
+        72,
+        529,
+        391
+      ],
+      "guven": 0.909,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 600,
+      "saniye": 20.0,
+      "bbox_xyxy": [
+        336,
+        68,
+        527,
+        382
+      ],
+      "guven": 0.901,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 601,
+      "saniye": 20.03,
+      "bbox_xyxy": [
+        330,
+        68,
+        530,
+        383
+      ],
+      "guven": 0.924,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 602,
+      "saniye": 20.07,
+      "bbox_xyxy": [
+        331,
+        70,
+        526,
+        384
+      ],
+      "guven": 0.935,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 603,
+      "saniye": 20.1,
+      "bbox_xyxy": [
+        324,
+        65,
+        509,
+        388
+      ],
+      "guven": 0.906,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 604,
+      "saniye": 20.13,
+      "bbox_xyxy": [
+        319,
+        70,
+        507,
+        389
+      ],
+      "guven": 0.936,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 605,
+      "saniye": 20.17,
+      "bbox_xyxy": [
+        321,
+        65,
+        505,
+        386
+      ],
+      "guven": 0.921,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 606,
+      "saniye": 20.2,
+      "bbox_xyxy": [
+        321,
+        67,
+        504,
+        388
+      ],
+      "guven": 0.896,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 607,
+      "saniye": 20.23,
+      "bbox_xyxy": [
+        319,
+        66,
+        503,
+        390
+      ],
+      "guven": 0.922,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 608,
+      "saniye": 20.27,
+      "bbox_xyxy": [
+        319,
+        65,
+        502,
+        389
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 609,
+      "saniye": 20.3,
+      "bbox_xyxy": [
+        319,
+        66,
+        503,
+        390
+      ],
+      "guven": 0.949,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 610,
+      "saniye": 20.33,
+      "bbox_xyxy": [
+        319,
+        66,
+        503,
+        390
+      ],
+      "guven": 0.946,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 611,
+      "saniye": 20.37,
+      "bbox_xyxy": [
+        319,
+        66,
+        504,
+        392
+      ],
+      "guven": 0.942,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 612,
+      "saniye": 20.4,
+      "bbox_xyxy": [
+        319,
+        65,
+        504,
+        395
+      ],
+      "guven": 0.943,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 613,
+      "saniye": 20.43,
+      "bbox_xyxy": [
+        319,
+        65,
+        500,
+        403
+      ],
+      "guven": 0.897,
+      "icerik": "SAVASAN_IHA_QR_01"
+    },
+    {
+      "kare": 614,
+      "saniye": 20.47,
+      "bbox_xyxy": [
+        321,
+        196,
+        507,
+        433
+      ],
+      "guven": 0.599,
+      "icerik": null
+    },
+    {
+      "kare": 615,
+      "saniye": 20.5,
+      "bbox_xyxy": [
+        320,
+        208,
+        508,
+        461
+      ],
+      "guven": 0.779,
+      "icerik": null
+    },
+    {
+      "kare": 616,
+      "saniye": 20.53,
+      "bbox_xyxy": [
+        311,
+        242,
+        500,
+        480
+      ],
+      "guven": 0.81,
+      "icerik": null
+    },
+    {
+      "kare": 621,
+      "saniye": 20.7,
+      "bbox_xyxy": [
+        154,
+        82,
+        360,
+        349
+      ],
+      "guven": 0.551,
+      "icerik": null
+    },
+    {
+      "kare": 622,
+      "saniye": 20.73,
+      "bbox_xyxy": [
+        153,
+        81,
+        358,
+        348
+      ],
+      "guven": 0.542,
+      "icerik": null
+    },
+    {
+      "kare": 623,
+      "saniye": 20.77,
+      "bbox_xyxy": [
+        153,
+        86,
+        359,
+        351
+      ],
+      "guven": 0.539,
+      "icerik": null
+    },
+    {
+      "kare": 624,
+      "saniye": 20.8,
+      "bbox_xyxy": [
+        151,
+        89,
+        358,
+        351
+      ],
+      "guven": 0.523,
+      "icerik": null
+    }
+  ]
+}
