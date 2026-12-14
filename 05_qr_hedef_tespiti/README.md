@@ -19,6 +19,10 @@ ASTRON TEKNOFEST Savaşan İHA takımı için QR kod hedefinin görüntüden tes
 
 Ultralytics'in önerisi sınıf başına **≥ 1500 görsel**; v3 ile bu hedefin üstüne çıkıldı.
 
+**Bağlantılar**
+- 📦 Veri seti (Roboflow `teknofest-qr` v3, YOLOv8 formatı, 2837 görsel / 3985 QR): [Google Drive'dan indir](https://drive.google.com/file/d/1qipAqz_tCHDY-aEtASawk2KzhD8snZPa/view?usp=sharing)
+- 📓 Eğitim defteri: [Colab'da aç](https://colab.research.google.com/drive/1E88vv6tgjAjm0-k1pPGKycOSCR3gGrP-?usp=sharing) (repodaki kopya: `teknofest_qr_egitim.ipynb`)
+
 ## Veri Seti ve Etiketleme
 
 ### v1 — Roboflow `teknofest-qr` (11.12.2026)
