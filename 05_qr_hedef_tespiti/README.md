@@ -76,7 +76,7 @@ Kayıtlar: `cikti_video_h264.mp4` (v1), `cikti_video_v2_h264.mp4` (v2)
 | `video_test.py` | Video / kamera akışında tespit + okuma |
 | `test_temiz_qr.png` | Test QR'ı (içerik: `SAVASAN_IHA_QR_01`) |
 | `cikti_qr_okundu.jpg`, `qr_telemetri.json` | Görsel testi çıktıları |
-| `cikti_video_h264.mp4`, `video_sonuc.json` | v1 video testi çıktıları |
+| `cikti_video_h264.mp4` | v1 video testi kaydı |
 | `cikti_video_v2_h264.mp4`, `video_sonuc_v2.json` | v2 video testi çıktıları |
 | `qr_acili_1`, `qr_yakin_2`, `qr_ornek` | Yapay zekâ ile üretilmiş örnek drone görüntüleri |
 
