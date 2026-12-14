@@ -11,11 +11,15 @@ Ne yapar?
   - Arka plan fotograflarinin uzerine 1-3 QR yapistirir
   - Drone kamerasina benzesin diye: kucuk boyut, egik bakis (perspektif),
     donme, parlaklik farki, bulaniklik, gurultu, JPEG sikistirma ekler
+  - %10 kadar QR'siz bos arka plan gorseli ekler (yanlis alarmlari azaltir)
   - %70 train / %20 valid / %10 test olarak ayirir, data.yaml yazar
+
+Arka plan onerisi: VisDrone drone goruntuleri (Ultralytics GitHub):
+  https://github.com/ultralytics/assets/releases/download/v0.0.0/VisDrone2019-DET-val.zip
 
 Kullanim:
   pip install opencv-python numpy
-  python sentetik_veri_uret.py --arka_plan arka_planlar --adet 300 --cikti sentetik_qr
+  python sentetik_veri_uret.py --arka_plan arka_planlar --adet 1500 --cikti sentetik_qr --onek drone
 
   --arka_plan klasoru bos/yoksa yapay zemin dokulari (cim, asfalt, toprak) uretilir.
   Cikan klasor Roboflow'a "Upload" ile surukelenebilir; etiketler otomatik tanınır.
@@ -72,13 +76,17 @@ def yapay_zemin():
 
 
 def arka_plan_al(dosyalar):
-    if dosyalar and random.random() < 0.8:
+    if dosyalar and random.random() < 0.9:
         img = cv2.imread(random.choice(dosyalar))
         if img is not None:
             h, w = img.shape[:2]
-            s = min(h, w)
+            # rastgele boyutta kare parca: ayni fotograftan farkli irtifa/goruntu hissi
+            s = int(min(h, w) * random.uniform(0.35, 1.0))
             y, x = random.randint(0, h - s), random.randint(0, w - s)
-            return cv2.resize(img[y:y + s, x:x + s], (GORSEL_BOYUT, GORSEL_BOYUT))
+            parca = img[y:y + s, x:x + s]
+            if random.random() < 0.5:
+                parca = cv2.flip(parca, random.choice([-1, 0, 1]))
+            return cv2.resize(parca, (GORSEL_BOYUT, GORSEL_BOYUT), interpolation=cv2.INTER_AREA)
     return yapay_zemin()
 
 
@@ -86,7 +94,9 @@ def arka_plan_al(dosyalar):
 def qr_yapistir(arka, qr, mevcut_kutular):
     H, W = arka.shape[:2]
     for _ in range(30):  # baska QR ile cakismayan bir yer ara
-        boyut = int(GORSEL_BOYUT * random.uniform(0.06, 0.35))  # uzak/kucuk -> yakin/buyuk
+        # drone bakisi: cogunlukla kucuk (yuksek irtifa), bazen buyuk (dalis/yakin)
+        oran = random.uniform(0.04, 0.14) if random.random() < 0.7 else random.uniform(0.14, 0.35)
+        boyut = int(GORSEL_BOYUT * oran)
         qh, qw = qr.shape[:2]
         kaynak = np.float32([[0, 0], [qw, 0], [qw, qh], [0, qh]])
 
@@ -155,6 +165,9 @@ def main():
     ap.add_argument("--adet", type=int, default=300)
     ap.add_argument("--cikti", default="sentetik_qr")
     ap.add_argument("--tohum", type=int, default=42)
+    ap.add_argument("--onek", default="sentetik", help="dosya adi oneki (Roboflow'da ayni adlar cakismasin)")
+    ap.add_argument("--bos_oran", type=float, default=0.10,
+                    help="QR icermeyen arka plan gorseli orani (yanlis alarmlari azaltir)")
     args = ap.parse_args()
     random.seed(args.tohum)
     np.random.seed(args.tohum)
@@ -171,17 +184,19 @@ def main():
 
     sayac = {"train": 0, "valid": 0, "test": 0}
     toplam_qr = 0
+    bos_gorsel = 0
     for i in range(args.adet):
         img = arka_plan_al(dosyalar)
         kutular = []
-        for _ in range(random.choices([1, 2, 3], weights=[70, 22, 8])[0]):
+        qr_adedi = 0 if random.random() < args.bos_oran else random.choices([1, 2, 3], weights=[70, 22, 8])[0]
+        for _ in range(qr_adedi):
             k = qr_yapistir(img, qr_uret(rastgele_metin()), kutular)
             if k:
                 kutular.append(k)
         img = kamera_etkisi(img)
 
         bolum = bolumler[i % 100]
-        ad = f"sentetik_{i:04d}"
+        ad = f"{args.onek}_{i:04d}"
         cv2.imwrite(os.path.join(args.cikti, bolum, "images", ad + ".jpg"), img)
         with open(os.path.join(args.cikti, bolum, "labels", ad + ".txt"), "w") as f:
             for x1, y1, x2, y2 in kutular:
@@ -190,13 +205,14 @@ def main():
                 f.write(f"0 {cx:.6f} {cy:.6f} {w:.6f} {h:.6f}\n")
         sayac[bolum] += 1
         toplam_qr += len(kutular)
+        bos_gorsel += (len(kutular) == 0)
 
     with open(os.path.join(args.cikti, "data.yaml"), "w", encoding="utf-8") as f:
         f.write("train: train/images\nval: valid/images\ntest: test/images\n\n")
         f.write(f"nc: 1\nnames: ['{SINIF_ADI}']\n")
 
     print(f"Bitti -> {args.cikti}/  |  train {sayac['train']}, valid {sayac['valid']}, "
-          f"test {sayac['test']}  |  toplam {toplam_qr} QR etiketi")
+          f"test {sayac['test']}  |  toplam {toplam_qr} QR etiketi  |  {bos_gorsel} bos arka plan")
 
 
 if __name__ == "__main__":
