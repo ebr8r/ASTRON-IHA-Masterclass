@@ -11,6 +11,7 @@ Bu depo, **ASTRON** takımı kapsamında sabit kanatlı (Fixed-Wing) insansız h
 | **[03_kamikaze_gorev_analizi](./03_kamikaze_gorev_analizi)** | TEKNOFEST Savaşan İHA Kamikaze görevi için sıfırdan otonom yaklaşma, dalış, QR tespit ve güvenli tırmanış (pull-up) mimarisi araştırması ve teknik öneri raporu. |
 | **[04_ek_calisma](./04_ek_calisma.md)** | Terimlerin kavranması |
 | **[05_qr_hedef_tespiti](./05_qr_hedef_tespiti)** | YOLOv8 + OpenCV ile QR hedef tespiti ve okuma: Roboflow veri seti, otomatik etiketli sentetik veri üretimi, Colab eğitimi (v1/v2) ve kamera video testi. |
+| **[06_ibvs_arastirmasi](./06_ibvs_arastirmasi)** | Sabit kanatlı İHA için IBVS (görüntü tabanlı görsel servo kontrol) araştırması: temel matematik, sabit kanat kısıtları, literatür taraması, Savaşan İHA kilitlenme/kamikaze görevlerine uyarlama ve PX4 Offboard uygulama yolu. |
 
 ### 🛩️ Güncel Odak & Ar-Ge Çalışmalarım
 - **Otonom İHA & Uçuş Kontrol Sistemleri (ASTRON):** TEKNOFEST Savaşan İHA yarışması kapsamında **Ubuntu 22.04, ROS 2 Humble, PX4 Autopilot ve Gazebo** altyapısı üzerinde sabit kanatlı İHA otonom kalkış, **Offboard** rota kontrolü ve **Kamikaze** görev mimarileri geliştiriyorum.
