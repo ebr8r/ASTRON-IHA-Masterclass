@@ -25,7 +25,9 @@
 - **IBVS (Image-Based Visual Servoing)**, kameradan gelen görüntüdeki hedefin **piksel konumunu** doğrudan kontrol döngüsüne sokan bir yöntemdir. Hedefin 3B konumunu hesaplamaya gerek kalmadan, "hedef görüntüde istediğim yerde mi?" sorusuna göre aracı yönlendirir.
 - Klasik IBVS, kameranın her yöne serbestçe hareket edebildiği (robot kol, çok rotorlu drone) sistemler için geliştirilmiştir. **Sabit kanatlı İHA havada duramaz, minimum hızın (stall) altına inemez, yana kayamaz** ve kamera gövdeye sabitse her yatış/yunuslama hareketi hedefi görüntüde kaydırır. Bu yüzden klasik formül doğrudan kullanılamaz.
 - Literatürdeki ortak çözüm: (1) uçağın yönelim açılarını IMU ile ölçüp görüntüyü **"sanal/ideal kamera"** ile düzeltmek, (2) piksel hatasını **yatış açısı, yunuslama ve gaz** komutlarına çevirmek, (3) kısıtlar için **MPC** veya **backstepping** gibi yöntemler kullanmak.
-- **Bizim için anlamı:** Savaşan İHA'daki kilitlenme görevi aslında bir IBVS problemidir: rakip İHA'yı görüntüde **Hedef Vuruş Alanı (AV)** içinde, kesintisiz **4 saniye** tutmak. Kamikaze görevinde ise IBVS, dalış sırasında QR'ı **kamera görüş alanında ve okunabilir boyutta tutmak** için kullanılabilir.
+- **Bizim için anlamı:** Savaşan İHA'daki kilitlenme görevi aslında bir IBVS problemidir: rakip İHA'yı görüntüde **Hedef Vuruş Alanı (AV)** içinde, kesintisiz **4 saniye** tutmak. Kamikaze görevinde ise IBVS, dalış sırasında QR'ı **AV içinde ve okunabilir boyutta tutmak** için kullanılabilir.
+- **2026 şartnamesinin kritik kuralı:** Kamera **burunda, uçağın yatay eksenine paralel ve sabit** olmak zorunda; gimbal yok [21]. Bu yüzden literatürdeki **gövdeye sabit kamera** çözümleri (özellikle "ideal kamera" / derotasyon [6]) bizim için doğrudan geçerli; pan-tilt kameralı çalışmalar ise sadece fikir kaynağı.
+- **Neden önemli:** Şartnamede otonom kilitlenme **500 puan**, manuel kilitlenme **50 puan** [21]. Ayrıca "En İyi Kontrol–Güdüm Yazılımı Ödülü", tespit edilen nesneye yönelmeyi sağlayan güdüm algoritmalarını ayrıca değerlendiriyor [21].
 - **Önerilen mimari:** Uzaktayken sunucu telemetrisi/GPS ile yaklaşma → hedef görüntüde belirince **IBVS ile görsel takip** → kilit koşulları sağlanınca 4 sn sayaç. Komutlar PX4'e **Offboard modunda yönelim (attitude) setpoint'i** olarak gönderilir.
 
 ---
@@ -109,6 +111,8 @@ Literatürdeki çalışmalar sabit kanadın, döner kanada göre çok daha fazla
 | **Rüzgâr** | Burun yönü ile gerçek gidiş yönü farklı | Hedef görüntü merkezinde olsa bile uçak hedeften uzaklaşabilir [9] |
 | **Yüksek hız + gecikme** | Görüntü işleme 30–100 ms sürer | Komutlar "eski" görüntüye göre verilir; salınım riski |
 
+> **2026 şartnamesine göre bizim durumumuz tam olarak budur:** kamera burunda, yatay eksene paralel ve sabit olmalı; stereo/360° kamera ve kilitlenme için ek sensör (Lidar, Radar) kullanılamaz [21].
+
 > **Kritik nokta:** Gövdeye sabit kamerada, uçak hedefi takip etmek için sağa yatınca, hedef görüntüde **dönerek** yer değiştirir. Bu düzeltilmezse kontrolcü kendi manevrasının yarattığı kaymayı "hedef kaçıyor" diye yorumlar ve aşırı tepki verir.
 
 ---
@@ -119,7 +123,7 @@ Literatürdeki çalışmalar sabit kanadın, döner kanada göre çok daha fazla
 
 | Çalışma | Problem | Ana fikir | Bize faydası |
 |---|---|---|---|
-| **IEEE Access 2019 (sabit kamera)** [6] | Gövdeye **sabit kamera** ile yer hedefi takibi | Uçağın yönelim değişimlerinin hedefi görüntüde kaydırmasını telafi eden **"ideal kamera"** modeli; Jacobian'ın sözde tersini almadan optimize kontrol yasası | **Bizim durumumuza en yakın** (sabit kamera). Derotasyon fikrinin temeli |
+| **IEEE Access 2019 (sabit kamera)** [6] | Gövdeye **sabit kamera** ile yer hedefi takibi | Uçağın yönelim değişimlerinin hedefi görüntüde kaydırmasını telafi eden **"ideal kamera"** modeli; Jacobian'ın sözde tersini almadan optimize kontrol yasası | ⭐ **Bizim durumumuza en yakın**: şartname gimbal'e izin vermiyor. Derotasyon fikrinin temeli |
 | **Pan-tilt kameralı yer hedefi takibi, IEEE 2020** [7] | Kamera + gimbal ile hareketli hedef takibi | Görüntünün hem uçak hem gimbal yöneliminden etkilenmesini, yalnızca yaw'a bağlı bir **"ideal durum"** referansıyla ayrıştırma | Gimbal kullanılırsa referans mimari |
 | **JINT 2021 (pan-tilt, hareketli hedef)** [8] | Hareketli yer hedefi, pan-tilt kamera | Uçak ve gimbal kontrolünü birleştiren çerçeve; hedefi görüntü merkezine yakın tutma | Hareketli hedef (rakip İHA) için mantık |
 | **Yang ve ark., Drones 2024** [10] | Kısıtlı hedef takibi | Klasik IBVS'nin kaldıramadığı kısıtları (açı limitleri, görüş alanı) **MPC** ile çözme | Gelişmiş seviye: yatış limiti + görüş alanı kısıtı birlikte |
@@ -141,22 +145,30 @@ Hava aracı literatüründe "hedefi görüntü merkezinde tutmak", aslında **g�
 
 ## 6. TEKNOFEST Savaşan İHA'ya Uyarlama
 
-> ⚠️ Aşağıdaki kurallar **2025 Savaşan İHA şartnamesine** göre özetlenmiştir [21]. 2026/2027 sezonu için **güncel şartname mutlaka kontrol edilmelidir.**
+> Aşağıdaki kurallar **2026 Savaşan İHA Yarışma Şartnamesi (v1.4)** esas alınarak özetlenmiştir [21]. Şartname güncellenirse bu bölüm de güncellenmelidir.
 
 ### 6.1 Savaşan İHA görevi: Kilitlenme = IBVS problemi
 
-Şartnameye göre kilitlenme sanal olarak, görüntü üzerinden yapılır [21]:
-- Kamera görüş alanı içinde bir **Hedef Vuruş Alanı (AV)** tanımlıdır.
-- Kilitlenme dörtgeninin ve hedef İHA'nın **merkezi** AV içinde olmalı; kilitlenme dörtgeni hedefin **en az %90'ını** içermeli.
-- Bu koşullar **en az 4 saniye** kesintisiz sağlanmalı; dörtgen her karede **kırmızı (#FF0000)** çizilmeli.
-- Otonom kilitlenme sırasında İHA'nın **otonom modda** uçması gerekir.
+Şartnamenin 6.1 bölümüne göre vuruş **fiziksel değil, sanaldır**; kilitlenme kamera görüntüsü üzerinden yapılır [21]:
+
+| Kural (2026 şartname, 6.1.1) | IBVS açısından anlamı |
+|---|---|
+| **Hedef Vuruş Alanı (AV):** Görüntünün kenarlarından **yatayda %25, dikeyde %10** içeride kalan dikdörtgen (yani görüntünün ortadaki **%50 genişlik × %80 yükseklik** kısmı) | $\mathbf{s}^*$ = görüntü merkezi. Yatayda izin verilen sapma (±%25) dikeye göre (±%40) **çok daha dar** → **yatay kanal (yatış/dönüş) daha kritik** |
+| Kilitlenme dörtgeninin ve hedef İHA'nın **merkezi AV içinde** olmalı | Hata, AV sınırına yaklaşmadan düzeltilmeli; kazanç ve gecikme buna göre seçilmeli |
+| Rakip görüntünün yatay **veya** dikey ekseninde **en az %5**'ini kaplamalı; şartname algoritma toleransı için **%6 ve üstünü** öneriyor | Boyut kanalı: kutu genişliği $w \ge$ ~%6–8 (640 px genişlikte ≈ 38–50 px). Gaz/hız ile **mesafe kontrolü** |
+| Kilitlenme dörtgeni hedefin **en az %90**'ını içermeli; dörtgen ile hedef merkezi arasındaki fark yatayda genişliğin, dikeyde yüksekliğin **yarısını** aşmamalı | Tespit kutusu sıkı ve kararlı olmalı (05 klasöründeki v3 modelinde kutular QR'a tam oturuyordu) |
+| **Kesintisiz 4 sn** kilit; bitiş zamanından geriye **5 sn**'lik pencerede değerlendirme, **1 sn** tolerans; kayıp/hatalı kareler için **%5 (≈200 ms)** tolerans (başlangıç ve bitişte geçerli değil) | Kısa tespit kayıplarını takipçi + Kalman filtresiyle köprülemek gerekir; 200 ms'den uzun kayıp kilidi bozar |
+| Otonom kilit için İHA, **hedef AV'ye girmeden önce** otonom moda geçmiş olmalı ve süre boyunca otonom kalmalı | Durum makinesinde **Offboard'a geçiş, Yönelme fazında** (hedef AV'ye girmeden) yapılmalı |
+| Aynı İHA'ya art arda kilitlenilemez; yerdeki İHA'ya kilitlenilemez; paket kilit bitiminden **en geç 2 sn** sonra gönderilmeli | Hedef seçimi katmanı son kilitlenilen İHA'yı hatırlamalı |
+| Video: en az 640×480, H.264/MP4, OpenCV 4.5 ile açılabilir; sağ üstte **ms hassasiyetinde sunucu saati**; kilit süresince her karede **#FF0000** dörtgen, çizgi kalınlığı **≤ 3 px** | Görüntü işleme hattının kayıt kısmı da şartnameye uygun olmalı |
+| Puan: **otonom kilit 500**, **manuel kilit 50**, hatalı kilit/kamikaze tespiti **−30** (Tablo 4) | IBVS ile güvenilir otonom kilit büyük fark yaratır; yanlış kilit paketi cezalı |
 
 Bu, IBVS diliyle şöyle yazılır:
 
 | IBVS kavramı | Savaşan İHA karşılığı |
 |---|---|
 | Özellik vektörü $\mathbf{s}$ | Rakip İHA'nın tespit kutusu: merkez $(u, v)$ ve genişlik $w$ |
-| İstenen değer $\mathbf{s}^*$ | $(u^*, v^*)$ = **AV'nin merkezi**, $w^*$ = kilit için uygun hedef boyutu |
+| İstenen değer $\mathbf{s}^*$ | $(u^*, v^*)$ = **AV'nin merkezi = görüntü merkezi** (AV simetrik), $w^*$ = %5 sınırının güvenle üstünde bir boyut (örn. %8) |
 | Hata $\mathbf{e}$ | $(u-u^*,\; v-v^*,\; w-w^*)$ |
 | Görev başarısı | $\|\mathbf{e}\|$ küçük ve hedef AV içinde → **4 sn sayaç** |
 
@@ -198,16 +210,23 @@ stateDiagram-v2
     Basarili --> Arama: Yeni hedef
 ```
 
-- **Arama / Yönelme:** Rakibe sunucu telemetrisi ve GPS ile yaklaşılır (PBVS benzeri, uzak menzil).
+- **Arama / Yönelme:** Rakibe sunucu telemetrisi ve GPS ile yaklaşılır (PBVS benzeri, uzak menzil). **Şartname gereği otonom moda (Offboard) bu fazda, hedef AV'ye girmeden geçilmelidir** [21].
 - **Görsel Takip:** Hedef görüntüde belirince **IBVS** devreye girer (yakın menzil).
 - **Kilit:** Koşullar sağlandıkça 4 sn sayaç işler. Arada kısa tespit kayıplarını Kalman filtresi/takipçi (CSRT, optik akış) ile köprülemek gerekir.
 - **Kaçınma:** Aynı anda rakiplerin bize kilitlenmesinden kaçınmak da görevin parçasıdır. Bu, IBVS'nin dışında ayrı bir karar katmanı gerektirir.
 
 ### 6.5 Kamikaze görevi: IBVS'nin rolü
-Kamikaze görevinin yaklaşma koridoru, dalış geometrisi ve güvenli toparlanma (pull-up) analizi [03_kamikaze_gorev_analizi](../03_kamikaze_gorev_analizi) klasöründe ayrıca ele alınmıştır. IBVS burada **yardımcı** bir rol üstlenir:
-- Dalış sırasında QR'ı **görüş alanının ortasında tutmak**, böylece QR'ın görüntüden çıkmasını ve okunamamasını önlemek.
-- QR'ın görüntüdeki boyutu (piksel) okunabilirlik için bir ölçüt olarak kullanmak ([05_qr_hedef_tespiti](../05_qr_hedef_tespiti) çalışmasında, kutunun içeriği uzak/eğik/bulanık durumlarda okunamıyordu).
-- **Güvenlik her zaman önceliklidir:** Minimum irtifa (safety floor) ve toparlanma tetikleyicisi IBVS'den **bağımsız** ve **daha yüksek öncelikli** çalışmalıdır. IBVS asla güvenlik zarfını aşan bir komut üretmemelidir.
+Kamikaze görevinin yaklaşma koridoru, dalış geometrisi ve güvenli toparlanma (pull-up) analizi [03_kamikaze_gorev_analizi](../03_kamikaze_gorev_analizi) klasöründe ayrıca ele alınmıştır. 2026 şartnamesinin 6.2 bölümüne göre [21]:
+- Yarışmacılardan **fiziksel bir çarpma beklenmez**; QR okunduktan sonra dalıştan **güvenli şekilde ayrılmak (pas geçmek)** gerekir.
+- Dalış, kalkış pistine göre **en az 100 m** irtifadan başlamalı (telemetriyle kontrol edilir).
+- QR kod **2 m × 2 m**; düz uçuşta okunmasını engellemek için dört tarafı **45°** açılı, **3 m** yüksekliğinde plakalarla çevrili.
+- Değerlendirme, paketteki **dalış bitiş zamanının ±1 sn**'lik penceresinde yapılır: bu pencerede **en az 1 karede QR'ın sınırlarının tamamı AV içinde** olmalı (**tolerans yok**) ve QR okunabilir olmalı. AV, kilitlenmedekiyle aynı oranlara sahip (yatay %25, dikey %10 kenar payı).
+- Kamikaze için de **aynı burun kamerası** kullanılır, ek sensör yok. Uçuş irtifa limitinin altına inmek **alan dışına çıkış** sayılır.
+
+IBVS burada **yardımcı** bir rol üstlenir:
+- Dalış sırasında QR'ı görüntü merkezinde tutarak, dalış bitiş anı civarında **QR'ın tamamının AV içinde** kalmasını sağlamak. Tolerans olmadığı için hedef sadece "AV içinde" değil, **merkeze yakın ve paylı** olmalıdır.
+- QR'ın görüntüdeki boyutunu (piksel) okunabilirlik ölçütü olarak kullanmak ([05_qr_hedef_tespiti](../05_qr_hedef_tespiti) çalışmasında, kutunun içeriği uzak/eğik/bulanık durumlarda okunamıyordu).
+- **Güvenlik her zaman önceliklidir:** Minimum irtifa ve toparlanma tetikleyicisi IBVS'den **bağımsız** ve **daha yüksek öncelikli** çalışmalıdır. IBVS asla güvenlik zarfını aşan bir komut üretmemelidir.
 
 ---
 
@@ -342,7 +361,7 @@ def ibvs_command(box, target_center, target_width, att, airspeed, cx, cy):
 
 **Yarışma ve yazılım dokümantasyonu**
 
-21. TEKNOFEST, *2025 Savaşan İHA Yarışma Şartnamesi*. — https://cdn.teknofest.org/media/upload/userFormUpload/2025_SAVASAN_%C4%B0HA_YARISMA_SARTNAMES%C4%B0_TR_nbdHb.pdf
+21. TEKNOFEST / BAYKAR, *2026 Savaşan İHA Yarışma Şartnamesi*, sürüm 1.4 (Türkçe). Bölümler: 6.1 Savaşan İHA Görevi, 6.1.1 Vuruş Tespiti (Şekil 2), 6.2 Kamikaze İHA Görevi (Şekil 4), Tablo 4 Görev ve Ceza Puanları, Ödüller. — teknofest.org yarışma sayfası
 22. PX4 User Guide, "Offboard Mode." — https://docs.px4.io/main/en/flight_modes/offboard.html
 23. MAVSDK, `mavsdk::Offboard` Class Reference. — https://mavsdk.mavlink.io/v3/en/cpp/api_reference/classmavsdk_1_1_offboard.html
 24. PX4 Discuss, "SET_ATTITUDE_TARGET control with fixed wing." — https://discuss.px4.io/t/set-attitude-target-control-with-fixed-wing/3736
