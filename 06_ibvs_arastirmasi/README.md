@@ -47,7 +47,7 @@ Görsel servo yöntemleri, **hatanın neyle tanımlandığına** göre ayrılır
 > **Basit benzetme:** Bir topu yakalamaya çalışırken topun **gerçek koordinatlarını hesaplamazsınız**; sadece "top görüş alanımın ortasında kalsın" diye başınızı ve vücudunuzu hareket ettirirsiniz. IBVS budur.
 
 ---
-##AKIŞ ŞEMASI:
+## AKIŞ ŞEMASI:
 
 1. Görüntü ve Tespit Katmanı: Burnundaki kamera anlık görüntüyü alır ve bunu Jetson gibi bir yapay zeka kartında çalışan YOLO (best.pt) modeline aktarır. Model, rakip uçağı bulup merkezine bir hedef kutusu (bbox) çizer.
 
