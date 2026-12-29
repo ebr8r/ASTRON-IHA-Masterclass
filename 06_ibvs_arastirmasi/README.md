@@ -59,29 +59,35 @@ Görsel servo yöntemleri, **hatanın neyle tanımlandığına** göre ayrılır
 
 5. Görev Kuralı Kontrolü: Bu sırada sistem, kilitlenme için rakibin AV içerisinde ve hedef boyut kriterini sağlayıp sağlamadığını kontrol eden 4 saniyelik sayacı çalıştırır; kamikaze görevinde ise dalış bitişanında QR'ın tamamen okunabilir olmasını denetler.
 
-## Savaşan İHA IBVS Algoritması ve Sözlük
-IBVS (Image-Based Visual Servoing) Algoritma AkışıGörüntü Alma:
-İHA üzerindeki kameradan kare alınır (gerekirse lens distorsiyonu düzeltilir).Hedef Tespiti ve Takibi: YOLO gibi bir algılayıcı ile rakip İHA bounding box olarak bulunur; merkez koordinatı (u, v) ve alan/boyut bilgisi çıkarılır.
-Derotation (Açısal Kompanzasyon): 
-İHA'nın roll, pitch ve yaw hareketlerinin görüntü düzleminde oluşturduğu yapay piksel kayması, IMU/attitude verisiyle (R ∈ SO(3) veya sanal görüntü düzlemi) düzeltilir.
-Özellik Hatası Hesabı: 
-Mevcut görüntü özelliği (s) ile hedef koordinatı (s*, genellikle ekran merkezi ve istenen hedef ölçeği) arasındaki hata hesaplanır: e = s - s*.
-Kontrol Yasası (Görsel Servoing): 
-Görüntü Jacobieni (J) kullanılarak hız veya açısal hız referansı üretilir: V = -λ J⁺ e (λ: servo kazancı, J⁺: Moore-Penrose sözde tersi). Pratik Savaşan İHA uygulamalarında bu adım PID/kayma kipli kontrol veya doğrudan pitch/yaw/thrust komutlarıyla birleştirilir.
-Offboard Komut İletimi: 
-Hesaplanan setpoint değerleri companion computer üzerinden MAVLink / XRCE-DDS ile otopilota (PX4 vb.) Offboard modunda gönderilir; güvenlik limiti ve hedef kaybı failsafe kontrolleri uygulanır.Offboard ve Derote Terimler SözlüğüIBVS (Image-Based Visual Servoing): 3B hedef modeli veya derinlik kestirimi gerektirmeden doğrudan 2B görüntü düzlemindeki özellik hatasını (e = s - s*) sıfırlayarak İHA'yı kontrol eden görsel servoing yaklaşımı.
-PBVS (Position-Based Visual Servoing): 
-Kameradan 3B poz kestirimi yapıp Kartezyen uzayda kontrol üreten yaklaşım; kalibrasyon hatalarına daha duyarlıdır ve hedefin görüş alanından (FOV) çıkma riski daha yüksektir.
-Derote / De-rotation (Açısal Kompanzasyon): 
-İHA'nın kendi dönüş hareketlerinden (roll/pitch/yaw) kaynaklanan görüntü kaymasını, dönüş matrisi veya açısal hız (Ω) bilgisiyle telafi ederek yalnızca öteleme kaynaklı gerçek hedef hatasını ayıklama işlemi.
-Virtual Image Plane (Sanal Görüntü Düzlemi): 
-Kameranın sabit bir oryantasyondaymış gibi projekte edildiği, roll/pitch kaynaklı perspektif bozulmasını azaltan matematiksel görüntü düzlemi.
-Offboard Mode (Dış Kontrollü Uçuş Modu):
-PX4 gibi otopilotlarda uçuş komutlarının (hız, pozisyon, attitude/rate setpoint) RC kumanda yerine harici bir görev bilgisayarından (companion computer) gönderildiği otonom uçuş modu.
-Image Jacobian / Interaction Matrix (J): 
-Kamera hızları (V) ile görüntü özelliklerinin değişim hızı (ṡ) arasındaki ilişkiyi kuran matris.Companion Computer: Görüntü işleme, hedef takibi ve IBVS kontrol döngüsünü çalıştırıp otopilota Offboard setpoint gönderen İHA üstü bilgisayar (ör. Jetson).Failsafe / Setpoint Timeout: Offboard komut akışı kesildiğinde veya hedef kaybedildiğinde otopilotun güvenli moda (Hold, Loiter, RTL) geçmesini sağlayan koruma mekanizması.GitHub README için akış şemasını ve terimler sözlüğünü hazırladım, ekranındaki kartta görebilirsin.   Akış şeması, kameradan alınan görüntünün YOLO ile merkezinin bulunması, IMU verisiyle görüntünün yatış etkisinden arındırılması, bu hatanın kontrol formülüyle komuta dönüştürülmesi ve MAVSDK ile Offboard modunda PX4'e sürekli setpoint gönderilmesiyle işliyor.   
+## Savaşan İHA IBVS Algoritması ve Terimler Sözlüğü
 
-Sözlükte ise: Offboard Mode, otopilotun harici bir bilgisayardan gelen komutlarla yönetildiği mod; Derote, uçağın kendi yatış hareketinden kaynaklanan sahte kaymanın yazılımsal olarak geri döndürülmesi; IMU ise, uçağın dış yardımsız kendi hareketini ölçen sensör grubu olarak yer alıyor.  
+### IBVS (Image-Based Visual Servoing) Algoritma Akışı
+
+1. **Görüntü Alma:** İHA burnundaki sabit kameradan anlık kare alınır (gerekirse lens distorsiyonu düzeltilir).
+2. **Hedef Tespiti ve Takibi:** YOLO (`best.pt`) algılayıcısı ile rakip İHA *bounding box* olarak tespit edilir; kutunun merkez koordinatı $(u, v)$ ve boyut/alan bilgisi çıkarılır.
+3. **Derotation (Açısal Kompanzasyon):** İHA'nın `roll`, `pitch` ve `yaw` hareketlerinin görüntü düzleminde oluşturduğu yapay piksel kayması, IMU/attitude verisiyle ($R \in SO(3)$ veya sanal görüntü düzlemi) düzeltilir.
+4. **Özellik Hatası Hesabı:** Mevcut görüntü özelliği ($\mathbf{s}$) ile hedef koordinatı ($\mathbf{s}^*$, genellikle Hedef Vuruş Alanı / ekran merkezi ve istenen hedef ölçeği) arasındaki hata hesaplanır:
+   $$\mathbf{e} = \mathbf{s} - \mathbf{s}^*$$
+5. **Kontrol Yasası (Görsel Servoing):** Görüntü Jacobieni ($\mathbf{J}$) kullanılarak hız veya açısal hız referansı üretilir:
+   $$\mathbf{V} = -\lambda \mathbf{J}^+ \mathbf{e}$$
+   *(Burada $\lambda$ servo kazancı, $\mathbf{J}^+$ ise Moore-Penrose sözde tersidir. Sabit kanatlı Savaşan İHA uygulamalarında bu adım koordineli dönüş ile `roll`, `pitch` ve `thrust` komutlarına dönüştürülür.)*
+6. **Offboard Komut İletimi:** Hesaplanan *setpoint* değerleri görev bilgisayarı (*companion computer*) üzerinden MAVSDK / MAVLink veya XRCE-DDS aracılığıyla otopilota (PX4 vb.) **Offboard** modunda (20–30 Hz) gönderilir; güvenlik limitleri ve hedef kaybı *failsafe* kontrolleri uygulanır.
+
+---
+
+### Offboard ve Derote Terimler Sözlüğü
+
+| Terim | Açıklama |
+| :--- | :--- |
+| **IBVS** *(Image-Based Visual Servoing)* | 3B hedef modeli veya derinlik kestirimi gerektirmeden doğrudan 2B görüntü düzlemindeki özellik hatasını ($\mathbf{e} = \mathbf{s} - \mathbf{s}^*$) sıfırlayarak İHA'yı kontrol eden görsel servolama yaklaşımı. |
+| **PBVS** *(Position-Based Visual Servoing)* | Kameradan 3B poz kestirimi yapıp Kartezyen uzayda kontrol üreten yaklaşım; kalibrasyon hatalarına daha duyarlıdır ve hedefin görüş alanından (FOV) çıkma riski daha yüksektir. |
+| **IMU** *(Inertial Measurement Unit)* | İvmeölçer ve jiroskop sensörleriyle İHA'nın kendi yönelim (`roll`, `pitch`, `yaw`) ve açısal hız hareketlerini dış referansa ihtiyaç duymadan ölçen ataletsel ölçüm birimi. |
+| **Derote / De-rotation** *(Açısal Kompanzasyon)* | İHA'nın kendi dönüş hareketlerinden kaynaklanan sahte görüntü kaymasını, IMU yönelim verisiyle yazılımsal olarak geri çevirip gerçek hedef hatasını ayıklama işlemi. |
+| **Virtual Image Plane** *(Sanal Görüntü Düzlemi)* | Kameranın ufka paralel sabit bir oryantasyondaymış gibi projekte edildiği, `roll`/`pitch` kaynaklı perspektif bozulmasını azaltan matematiksel görüntü düzlemi. |
+| **Offboard Mode** *(Dış Kontrollü Uçuş Modu)* | PX4 gibi otopilotlarda uçuş komutlarının (*attitude/rate/thrust setpoint*) RC kumanda yerine harici bir görev bilgisayarından gönderildiği otonom uçuş modu. |
+| **Image Jacobian / Interaction Matrix ($\mathbf{J}$)** | Kamera hızları ($\mathbf{V}$) ile görüntü özelliklerinin değişim hızı ($\dot{\mathbf{s}}$) arasındaki matematiksel ilişkiyi kuran matris. |
+| **Companion Computer** | Görüntü işleme, hedef takibi ve IBVS kontrol döngüsünü çalıştırıp otopilota Offboard komutları gönderen İHA üstü görev bilgisayarı (örn. NVIDIA Jetson). |
+| **Failsafe / Setpoint Timeout** | Offboard komut akışı kesildiğinde (PX4'te < 2 Hz) veya hedef kaybedildiğinde otopilotun güvenli moda (*Hold, Loiter, RTL*) geçmesini sağlayan koruma mekanizması. | 
 ---
 ## 3. IBVS'nin Matematiği (Sade Anlatım)
 
