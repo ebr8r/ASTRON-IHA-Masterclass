@@ -59,7 +59,7 @@ Görsel servo yöntemleri, **hatanın neyle tanımlandığına** göre ayrılır
 
 5. Görev Kuralı Kontrolü: Bu sırada sistem, kilitlenme için rakibin AV içerisinde ve hedef boyut kriterini sağlayıp sağlamadığını kontrol eden 4 saniyelik sayacı çalıştırır; kamikaze görevinde ise dalış bitişanında QR'ın tamamen okunabilir olmasını denetler.
 
-Savaşan İHA IBVS Algoritması ve Sözlük
+## Savaşan İHA IBVS Algoritması ve Sözlük
 IBVS (Image-Based Visual Servoing) Algoritma AkışıGörüntü Alma:
 İHA üzerindeki kameradan kare alınır (gerekirse lens distorsiyonu düzeltilir).Hedef Tespiti ve Takibi: YOLO gibi bir algılayıcı ile rakip İHA bounding box olarak bulunur; merkez koordinatı (u, v) ve alan/boyut bilgisi çıkarılır.
 Derotation (Açısal Kompanzasyon): 
@@ -81,7 +81,7 @@ PX4 gibi otopilotlarda uçuş komutlarının (hız, pozisyon, attitude/rate setp
 Image Jacobian / Interaction Matrix (J): 
 Kamera hızları (V) ile görüntü özelliklerinin değişim hızı (ṡ) arasındaki ilişkiyi kuran matris.Companion Computer: Görüntü işleme, hedef takibi ve IBVS kontrol döngüsünü çalıştırıp otopilota Offboard setpoint gönderen İHA üstü bilgisayar (ör. Jetson).Failsafe / Setpoint Timeout: Offboard komut akışı kesildiğinde veya hedef kaybedildiğinde otopilotun güvenli moda (Hold, Loiter, RTL) geçmesini sağlayan koruma mekanizması.GitHub README için akış şemasını ve terimler sözlüğünü hazırladım, ekranındaki kartta görebilirsin.   Akış şeması, kameradan alınan görüntünün YOLO ile merkezinin bulunması, IMU verisiyle görüntünün yatış etkisinden arındırılması, bu hatanın kontrol formülüyle komuta dönüştürülmesi ve MAVSDK ile Offboard modunda PX4'e sürekli setpoint gönderilmesiyle işliyor.   
 
-Sözlükte ise: Offboard Mode, otopilotun harici bir bilgisayardan gelen komutlarla yönetildiği mod; Derote, uçağın kendi yatış hareketinden kaynaklanan sahte kaymanın yazılımsal olarak geri döndürülmesi; IMU ise, uçağın dış yardımsız kendi hareketini ölçen sensör grubu olarak yer alıyor. 
+Sözlükte ise: Offboard Mode, otopilotun harici bir bilgisayardan gelen komutlarla yönetildiği mod; Derote, uçağın kendi yatış hareketinden kaynaklanan sahte kaymanın yazılımsal olarak geri döndürülmesi; IMU ise, uçağın dış yardımsız kendi hareketini ölçen sensör grubu olarak yer alıyor.  
 ---
 ## 3. IBVS'nin Matematiği (Sade Anlatım)
 
